@@ -23,6 +23,7 @@ h2{font-size:clamp(28px,4vw,42px)}
 .lead{color:var(--mute);max-width:62ch;margin:12px 0 32px;font-size:17px}
 a{color:inherit}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(max-width:899px){html{scroll-padding-top:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -32,6 +33,7 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 nav{background:var(--deep);color:var(--ice);border-bottom:1px solid #173c4a}
 @media(min-width:900px){nav{position:sticky;top:0;z-index:9}}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding:10px max(5vw,16px)}
+@media(max-width:600px){nav .wrap{padding:8px 12px 4px}.nl{flex-wrap:nowrap;overflow-x:auto;width:100%;margin-inline:-4px;scrollbar-width:none}.nl::-webkit-scrollbar{display:none}.nl a{flex:none;padding:10px 12px}}
 .logo{font-family:"Space Grotesk";font-weight:700;font-size:19px;text-decoration:none}
 .logo i{font-style:normal;color:var(--pk)}
 .nl{display:flex;flex-wrap:wrap;gap:2px 6px}
@@ -41,7 +43,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top">Aniket Patil<i>.</i></a>
-  <div class="nl"><a href="#work">Work</a><a href="#demos">Live report</a><a href="#projects">SQL &amp; Power BI</a><a href="#path">Career</a><a href="#skills">Skills</a><a class="hire" href="#contact">Contact me</a></div>
+  <div class="nl"><a href="#work">Work</a><a href="#report">Projects</a><a href="#path">Career</a><a href="#skills">Skills</a><a class="hire" href="#contact">Contact me</a></div>
 </div></nav>
 
 <style>
@@ -75,7 +77,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
     <span class="pill"><b></b>Open to Data Analyst and BI roles</span>
     <h1>Hi, I'm Aniket.<span>Senior Data Analyst · Power BI · SQL · E-commerce and quick-commerce analytics</span></h1>
     <p>I turn raw marketplace data into clear dashboards that help teams decide what to stock, where to sell and which brands need attention, today.</p>
-    <div class="cta"><a class="btn p" href="#demos">Open my live report</a><a class="btn" href="https://www.linkedin.com/in/aniket-v-patil">LinkedIn</a><a class="btn" href="https://github.com/aniketvpatil1144">GitHub</a></div>
+    <div class="cta"><a class="btn p" href="#report">Open my live report</a><a class="btn" href="https://www.linkedin.com/in/aniket-v-patil">LinkedIn</a><a class="btn" href="https://github.com/aniketvpatil1144">GitHub</a></div>
   </div>
   <div class="stage" aria-label="Portrait with key figures">
     <div class="ring"></div>
@@ -151,7 +153,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .r-logo{display:inline-flex;gap:2px;align-items:flex-end;height:20px}.r-logo i{width:5px;background:#f2c811;border-radius:1px}
 .r-bar b{font-size:15px;font-weight:600}
 .r-meta{font-size:13px;color:#c8c6c4}
-.r-bar button{margin-left:auto;min-height:36px;padding:0 14px;border-radius:4px;border:1px solid #605e5c;background:#323130;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+.r-bar #rclr{margin-left:auto}.r-bar button{min-height:36px;padding:0 14px;border-radius:4px;border:1px solid #605e5c;background:#323130;color:#fff;font:inherit;font-size:13px;cursor:pointer}
 .r-body{display:grid;grid-template-columns:210px minmax(0,1fr)}
 .r-slc{background:var(--vz);border-right:1px solid var(--vl);padding:14px;display:flex;flex-direction:column;gap:14px;font-size:14px}
 .r-slc h4{margin:0;font-size:13px;font-weight:700;color:var(--vm)}
@@ -178,9 +180,10 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .r-kc b{font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.15;white-space:nowrap}
 .r-kc em{font-style:normal;font-size:12px;font-weight:600}
 .r-kc svg{width:100%;height:26px;margin-top:2px}
-.pos{color:#13a10e}.neg{color:#d13438}.neu{color:var(--vm)}
+.pos{color:light-dark(#0e700e,#6ccb5f)}.neg{color:light-dark(#c4262e,#ff8a8d)}.neu{color:var(--vm)}
+.pbi{display:flex;flex-direction:column}.r-ftog{display:none}
 .r-tabs{display:flex;overflow-x:auto;background:var(--vz);border-top:1px solid var(--vl)}
-.r-tabs button{flex:none;min-height:44px;padding:0 18px;border:0;border-top:3px solid transparent;background:none;color:var(--vm);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.r-tabs button{flex:none;min-height:44px;padding:0 16px;border:0;border-top:3px solid transparent;background:none;color:var(--vm);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .r-tabs button[aria-selected=true]{color:var(--vt);border-top-color:#f2c811;background:var(--cv)}
 .pbi button:focus-visible,.pbi select:focus-visible,.pbi input:focus-visible{outline:2px solid #118dff;outline-offset:2px}
 .r-rng{display:flex;flex-wrap:wrap;gap:6px 22px}
@@ -189,7 +192,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .r-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--vl);border-radius:4px;overflow:hidden;background:var(--vz)}
 .r-seg button{min-height:36px;padding:0 12px;border:0;border-right:1px solid var(--vl);background:none;color:var(--vt);font:inherit;font-size:13px;cursor:pointer}
 .r-seg button:last-child{border-right:0}
-.r-seg button.on{background:#118dff;color:#fff}
+.r-seg button.on{background:#0f6cbd;color:#fff}
 .r-t{width:100%;border-collapse:collapse;font-size:13px}
 .r-t th{background:light-dark(#f3f2f1,#323130);font-weight:600;text-align:left;padding:7px 8px;white-space:nowrap;position:sticky;top:0}
 .r-t td{padding:6px 8px;border-bottom:1px solid var(--vl);white-space:nowrap}
@@ -197,7 +200,24 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .r-tw{overflow:auto;max-height:340px}
 .r-st{display:inline-flex;align-items:center;gap:6px;font-weight:600}
 .r-st::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
-.R{color:#d13438}.A{color:#c98a00}.G{color:#13a10e}
+.R{color:light-dark(#c4262e,#ff8a8d)}.A{color:light-dark(#8a5a00,#f2c14e)}.G{color:light-dark(#0e700e,#6ccb5f)}
+.r-ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.r-lb{display:flex;flex-direction:column;font-size:13px;font-weight:600;gap:2px}
+.r-lb select{min-height:36px;font:inherit;font-size:16px;padding:0 8px;border-radius:4px;border:1px solid var(--vl);background:var(--vz);color:var(--vt);max-width:230px}
+.r-lb input[type=range]{width:170px;accent-color:#0f6cbd;height:28px}
+.r-ins{background:var(--vz);border-radius:6px;box-shadow:0 1px 3px #0000001f;padding:10px 14px;margin-bottom:10px;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px 18px;align-items:start;font-size:13.5px}
+.r-ins:empty{display:none}
+.r-ins .h{font-size:12.5px;white-space:nowrap;background:light-dark(#fff4ce,#3d3300);color:light-dark(#5c4600,#f2c811);padding:2px 8px;border-radius:4px}
+.r-ins p{margin:0;line-height:1.45;color:var(--vt)}
+.r-t tr.rw{cursor:pointer}.r-t tr.rw:hover td,.r-t tr.sel td{background:light-dark(#deecf9,#1f3a55)}
+.r-t td.wr{white-space:normal;min-width:240px}
+.r-t tr.rw:focus-visible{outline:2px solid #0f6cbd;outline-offset:-2px}
+.r-t td svg{width:96px;height:22px;display:block}
+.r-act2{font-size:14px}.r-act2 p{margin:0 0 6px}.r-act2 .big{font-size:26px;font-weight:700;margin:4px 0 2px}
+.r-act2 dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.r-act2 dl div{background:light-dark(#f3f2f1,#323130);border-radius:6px;padding:8px}
+.r-act2 dt{font-size:12px;color:var(--vm)}.r-act2 dd{margin:0;font-size:18px;font-weight:700}
+.r-act2 .todo{background:light-dark(#deecf9,#1f3a55);border-radius:6px;padding:10px 12px;font-weight:600;line-height:1.45}
+@media(max-width:1000px){.r-ins{grid-template-columns:1fr}}
 .r-pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:13px;color:var(--vm)}
 .r-pager button{min-height:36px;padding:0 12px;border-radius:4px;border:1px solid var(--vl);background:var(--vz);color:var(--vt);font:inherit;font-size:13px;cursor:pointer}
 .r-pager button:disabled{opacity:.4;cursor:default}
@@ -205,15 +225,36 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .r-chk input{width:18px;height:18px;accent-color:#118dff}
 .r-err{padding:40px;text-align:center;color:var(--vm)}
 @media(max-width:1000px){.s2,.s3{grid-column:span 6}.s4,.s5,.s7,.s8{grid-column:span 12}.s6{grid-column:span 12}.r-k{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.r-k .r-kc:last-child:nth-child(odd){grid-column:1/-1}.r-tabs{order:1;border-top:0;border-bottom:1px solid var(--vl);scrollbar-width:thin}.r-tabs button{border-top:0;border-bottom:3px solid transparent;padding:0 14px}.r-tabs button[aria-selected=true]{border-bottom-color:#f2c811}.r-body{order:2}.r-bar{padding:8px 12px}.r-bar b{font-size:14px;flex-basis:100%}.r-meta{font-size:12px}.r-ftog{display:inline-flex;align-items:center;margin-left:auto}.r-bar #rclr{margin-left:0}.r-slc:not(.open){display:none!important}.r-slc.off{display:none!important}.r-ph{flex-direction:column;align-items:stretch}.r-ctl{gap:8px}.r-rng input,.r-lb input[type=range]{width:100%}.r-rng label,.r-lb{flex:1 1 140px}.c{height:240px}.c.t{height:300px}}
 @media(max-width:760px){.r-body{grid-template-columns:1fr}.r-slc{border-right:0;border-bottom:1px solid var(--vl);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.r-slc h4,.r-act{grid-column:1/-1}.r-k{grid-template-columns:repeat(2,minmax(0,1fr))}.s2,.s3{grid-column:span 12}.r-cv{padding:8px}}
 </style>
-<section class="band" id="demos"><div class="wrap">
-  <h2>Live Power BI-style report</h2>
-  <p class="lead">A 5-page brand performance report, built the way I build them in Power BI. Use the filters on the left, click any donut slice or bar to cross-filter, and switch pages at the bottom.</p>
+<style>
+#projects-hub{border-top:1px solid var(--ln)}
+.ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.ptabs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:64px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.ptabs button b{font-family:"Space Grotesk",Inter,sans-serif;font-size:18px}
+.ptabs button span{font-size:14px;color:var(--mute)}
+.ptabs button:hover{border-color:var(--tl)}
+.ptabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:var(--ice)}
+.ptabs button[aria-selected=true] span{color:#9fd9e6}
+.ptabs button:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.pp[hidden]{display:none}
+.pp .proj{margin-bottom:0}
+@media(max-width:700px){.ptabs{position:sticky;top:0;z-index:6;background:var(--bg);gap:6px;margin-inline:-16px;padding:8px 16px;margin-bottom:14px}.ptabs button{min-height:50px;padding:8px 10px;border-radius:12px;justify-content:center}.ptabs button b{font-size:15px;line-height:1.2}.ptabs button span{display:none}}
+</style>
+<section class="band" id="projects-hub"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="lead">Three views of one analytics project. Pick a tab: try the live dashboard, read the SQL, or see how the Power BI model is built.</p>
+  <div class="ptabs" role="tablist" aria-label="Projects">
+    <button type="button" role="tab" aria-selected="true" data-pp="report"><b>Live dashboard</b><span>9-page interactive report</span></button>
+    <button type="button" role="tab" aria-selected="false" data-pp="sql"><b>SQL project</b><span>5 business questions in MySQL</span></button>
+    <button type="button" role="tab" aria-selected="false" data-pp="powerbi"><b>Power BI build</b><span>Data model, DAX and pages</span></button>
+  </div>
+  <div class="pp" id="pp-report" role="tabpanel">
   <div class="dnote">Demo project with made-up sample data · not client data</div>
 
   <div class="pbi" id="pbi">
-    <div class="r-bar"><span class="r-logo" aria-hidden="true"><i style="height:9px"></i><i style="height:14px"></i><i style="height:20px"></i></span><b>Quick-commerce brand performance</b><span class="r-meta" id="rmeta">Sample dataset · Sep–Nov 2026</span><button type="button" id="rclr">Clear all filters</button></div>
+    <div class="r-bar"><span class="r-logo" aria-hidden="true"><i style="height:9px"></i><i style="height:14px"></i><i style="height:20px"></i></span><b>Quick-commerce brand performance</b><span class="r-meta" id="rmeta">Sample dataset · Sep–Nov 2026</span><button type="button" id="rftog" class="r-ftog" aria-expanded="false" aria-controls="rslc">Filters</button><button type="button" id="rclr">Clear all filters</button></div>
     <div class="r-body">
       <aside class="r-slc" id="rslc" aria-label="Filters">
         <h4>Filters on all sales pages</h4>
@@ -228,6 +269,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
         <div class="r-pg" id="pg0">
           <div class="r-ph"><div><h3>Overview</h3><p id="p0s"></p></div></div>
           <div class="r-k" id="kpi0"></div>
+          <div class="r-ins" id="ins0"></div>
           <div class="r-g">
             <div class="r-v s8"><h5>Daily GMV with 7-day average</h5><div class="c" id="c_daily"></div></div>
             <div class="r-v s4"><h5>Target achieved</h5><div class="c" id="c_gauge"></div></div>
@@ -239,6 +281,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 
         <div class="r-pg" id="pg1" hidden>
           <div class="r-ph"><div><h3>Platform and city</h3><p>Where sales come from, how they trend week by week, and what ads return.</p></div></div>
+          <div class="r-ins" id="ins1"></div>
           <div class="r-g">
             <div class="r-v s7"><h5>GMV heatmap: platform × city</h5><p class="sub">Click a cell to filter that platform and city</p><div class="c" id="c_heat"></div></div>
             <div class="r-v s5"><h5>Ad spend and ROAS by platform</h5><div class="c" id="c_roas"></div></div>
@@ -251,6 +294,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
           <div class="r-ph"><div><h3>Inventory health</h3><p>Warehouse stock is national, so the filters don't apply here. Move the sliders to test scenarios.</p></div>
             <div class="r-rng"><label>Supplier lead time: <span id="lv"></span><input type="range" id="il" min="3" max="21" value="7"></label><label>Safety stock: <span id="sv"></span><input type="range" id="is" min="0" max="14" value="5"></label></div></div>
           <div class="r-k" id="kpi2"></div>
+          <div class="r-ins" id="ins2"></div>
           <div class="r-g">
             <div class="r-v s8"><h5>Days of cover by product</h5><p class="sub">Pink line = lead time · amber line = lead time + safety stock</p><div class="c t" id="c_cover"></div></div>
             <div class="r-v s4"><h5>Products by status</h5><div class="c t" id="c_stat"></div></div>
@@ -263,6 +307,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
           <div class="r-ph"><div><h3>Service BU revenue forecast</h3><p>Forecast cycle Nov 2026, actuals to day 20 · filters on the left don't apply</p></div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><div class="r-seg" id="rT"></div><label class="r-chk"><input type="checkbox" id="rX" checked>Exceptions first</label></div></div>
           <div class="r-k" id="kpi3"></div>
+          <div class="r-ins" id="ins3"></div>
           <div class="r-g">
             <div class="r-v s7"><h5>Projected vs target by vertical</h5><p class="sub">Dark bar = actual to date · light bar = projected month-end · ◆ = target</p><div class="c" id="c_bul"></div></div>
             <div class="r-v s5"><h5>6-month revenue trend</h5><p class="sub">* Nov is the run-rate projection</p><div class="c" id="c_trend"></div></div>
@@ -271,6 +316,57 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
           </div>
         </div>
 
+
+        <div class="r-pg" id="pg5" hidden>
+          <div class="r-ph"><div><h3>Brand WBR: weekly business review</h3><p>16 brands on 6 platforms. Pick a week, then click a brand row or tile to drill in.</p></div>
+            <div class="r-ctl"><label class="r-lb">Week<select id="wW"></select></label><div class="r-seg" id="wG"></div><label class="r-chk"><input type="checkbox" id="wX" checked>Exceptions first</label></div></div>
+          <div class="r-k" id="kpi5"></div>
+          <div class="r-ins" id="ins5"></div>
+          <div class="r-g">
+            <div class="r-v s7"><h5>Brand scorecard</h5><p class="sub">Click a row to drill into the brand</p><div class="r-tw"><table class="r-t"><thead><tr><th>Brand</th><th>Category</th><th class="n">Week GMV</th><th class="n">WoW</th><th>13-week trend</th><th class="n">Nov vs target</th><th>Status</th></tr></thead><tbody id="wtb"></tbody></table></div></div>
+            <div class="r-v s5"><h5>GMV share by brand</h5><p class="sub">Selected week · colour = category</p><div class="c t" id="c_tree"></div></div>
+            <div class="r-v s12"><h5 id="wbt"></h5><p class="sub">Highlighted column = selected week · dashed line = 4-week average</p><div class="c" id="c_wbr"></div></div>
+          </div>
+        </div>
+
+        <div class="r-pg" id="pg6" hidden>
+          <div class="r-ph"><div><h3>Marketplaces and pricing</h3><p>Amazon, Flipkart and Myntra: net GMV after returns, price position, and what a discount change would do.</p></div>
+            <div class="r-ctl"><div class="r-seg" id="mM"></div><label class="r-lb">Extra discount: <span id="mDv"></span><input type="range" id="mD" min="-10" max="15" value="0"></label></div></div>
+          <div class="r-k" id="kpi6"></div>
+          <div class="r-ins" id="ins6"></div>
+          <div class="r-g">
+            <div class="r-v s6"><h5>Net GMV by marketplace and month</h5><p class="sub">After discounts and returns</p><div class="c" id="c_mkt"></div></div>
+            <div class="r-v s6"><h5>Price index vs sales growth</h5><p class="sub">Price index = our selling price ÷ competitor average · bubble = net GMV</p><div class="c" id="c_px"></div></div>
+            <div class="r-v s5"><h5>Return rate by category</h5><div class="c" id="c_ret"></div></div>
+            <div class="r-v s7"><h5>Discount what-if: monthly net GMV</h5><p class="sub" id="mwh"></p><div class="c t" id="c_wif" style="height:380px"></div></div>
+            <div class="r-v s12"><h5>Pricing opportunities</h5><div class="r-tw"><table class="r-t"><thead><tr><th>Product</th><th>Marketplace</th><th class="n">Our price</th><th class="n">Competitor avg</th><th class="n">Price index</th><th class="n">Discount</th><th class="n">Units MoM</th><th class="n">Return rate</th><th class="n">Rating</th><th>Suggested action</th></tr></thead><tbody id="mtb"></tbody></table></div></div>
+          </div>
+        </div>
+
+        <div class="r-pg" id="pg7" hidden>
+          <div class="r-ph"><div><h3>Demand forecast</h3><p>December forecast built from Sep–Nov daily sales, tested on November.</p></div>
+            <div class="r-ctl"><label class="r-lb">Product<select id="fS"></select></label><div class="r-seg" id="fH"></div><div class="r-seg" id="fMd"></div></div></div>
+          <div class="r-k" id="kpi7"></div>
+          <div class="r-ins" id="ins7"></div>
+          <div class="r-g">
+            <div class="r-v s12"><h5>Daily units: actual, backtest and forecast</h5><p class="sub">Shaded blue = 80% range · dashed orange = what the model would have forecast for November</p><div class="c t" id="c_fc"></div></div>
+            <div class="r-v s4"><h5>Weekday demand index</h5><p class="sub">100 = an average day</p><div class="c" id="c_wd"></div></div>
+            <div class="r-v s8"><h5>Accuracy and December buying plan</h5><div class="r-tw"><table class="r-t"><thead><tr><th>Product</th><th class="n">Dec forecast</th><th class="n">Stock on hand</th><th class="n">Suggested order</th><th class="n">Nov actual</th><th class="n">Backtest MAPE</th><th class="n">Bias</th></tr></thead><tbody id="ftb"></tbody></table></div>
+              <p class="hint">MAPE = average % error per day. Bias above 0 means the forecast ran high. Suggested order = December forecast + 7 days of safety stock − stock on hand.</p></div>
+          </div>
+        </div>
+
+        <div class="r-pg" id="pg8" hidden>
+          <div class="r-ph"><div><h3>Customer segmentation (RFM) and retention</h3><p>2,400 direct-to-consumer customers scored on recency, frequency and spend. Click a segment to see what to do.</p></div></div>
+          <div class="r-k" id="kpi8"></div>
+          <div class="r-ins" id="ins8"></div>
+          <div class="r-g">
+            <div class="r-v s5"><h5>Segments: share of customers vs revenue</h5><p class="sub">Click a segment</p><div class="c t" id="c_seg"></div></div>
+            <div class="r-v s7"><h5>Recency vs total spend</h5><p class="sub">Each dot is a customer (sample of 600) · up = higher total spend (log scale) · right = more recent</p><div class="c t" id="c_rfm"></div></div>
+            <div class="r-v s7"><h5>Monthly cohort retention</h5><p class="sub">% of each starting cohort that ordered again in later months</p><div class="c" id="c_coh"></div></div>
+            <div class="r-v s5"><h5 id="segt">Recommended action</h5><div id="segact" class="r-act2"></div></div>
+          </div>
+        </div>
         <div class="r-pg" id="pg4" hidden>
           <div class="r-ph"><div><h3>Data view: fact_sales</h3><p id="dvs"></p></div></div>
           <div class="r-v"><div class="r-tw" style="max-height:none"><table class="r-t"><thead><tr><th>order_date</th><th>platform</th><th>city</th><th>product_name</th><th>category</th><th class="n">units</th><th class="n">price</th><th class="n">gmv</th></tr></thead><tbody id="dvb"></tbody></table></div>
@@ -280,10 +376,71 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
       </div>
     </div>
     <div class="r-tabs" role="tablist" id="rtabs">
-      <button role="tab" aria-selected="true" data-p="0">Overview</button><button role="tab" aria-selected="false" data-p="1">Platform &amp; city</button><button role="tab" aria-selected="false" data-p="2">Inventory</button><button role="tab" aria-selected="false" data-p="3">Service BU</button><button role="tab" aria-selected="false" data-p="4">Data</button>
+      <button role="tab" aria-selected="true" data-p="0">Overview</button><button role="tab" aria-selected="false" data-p="1">Platform &amp; city</button><button role="tab" aria-selected="false" data-p="5">Brand WBR</button><button role="tab" aria-selected="false" data-p="6">Marketplaces &amp; pricing</button><button role="tab" aria-selected="false" data-p="7">Demand forecast</button><button role="tab" aria-selected="false" data-p="2">Inventory</button><button role="tab" aria-selected="false" data-p="8">Customers (RFM)</button><button role="tab" aria-selected="false" data-p="3">Service BU</button><button role="tab" aria-selected="false" data-p="4">Data</button>
     </div>
   </div>
-  <p class="hint">Hover any chart for exact values. The dataset is generated in the page: 3 platforms, 6 cities, 12 products in 4 categories, 91 days.</p>
+  <p class="hint">Hover any chart for exact values. All data is generated in the page: 19,656 quick-commerce sales rows, 16 brands × 6 platforms × 13 weeks, 22 marketplace listings, 2,400 customers and 5 service verticals.</p>
+  </div>
+  <div class="pp" id="pp-sql" role="tabpanel" hidden>
+  <div class="dnote">Demo project with made-up sample data · not client data</div>
+  <article class="proj">
+    <div class="ph2">
+      <div><span class="kind">SQL · MySQL 8</span><h3>Quick-commerce sales analysis in SQL</h3>
+        <p>A brand sells on Blinkit, Zepto and Swiggy Instamart. Leadership wants answers on growth, best sellers, stock-out risk and month-to-date pace, straight from the raw order tables.</p></div>
+      <dl class="facts">
+        <div><dt>Code</dt><dd><a href="https://github.com/aniketvpatil1144/quick-commerce-sales-analysis/tree/main/sql">SQL files on GitHub</a></dd></div>
+        <div><dt>Tables</dt><dd>orders, products, inventory, purchase_orders, monthly_targets</dd></div>
+        <div><dt>Skills</dt><dd>CTEs, joins, window functions (LAG, ROW_NUMBER, running SUM), CASE logic</dd></div>
+        <div><dt>Output</dt><dd>Query results that feed the Power BI report below</dd></div>
+      </dl>
+    </div>
+    <div class="qs" id="qs"></div>
+    <p class="qx" id="qx"></p>
+    <div class="code"><button class="cpy" type="button" data-copy="qsql">Copy SQL</button><pre id="qsql"></pre></div>
+    <div class="res"><table><thead id="qh"></thead><tbody id="qb"></tbody></table></div>
+    <div class="rl"><span id="qn"></span><span>Result computed from the demo's sample data</span></div>
+  </article>
+  </div>
+  <div class="pp" id="pp-powerbi" role="tabpanel" hidden>
+  <div class="dnote">Demo project with made-up sample data · not client data</div>
+  <article class="proj">
+    <div class="ph2">
+      <div><span class="kind pbi">Power BI · DAX · Power Query</span><h3>Brand performance report in Power BI</h3>
+        <p>A 9-page report for weekly and monthly business reviews: sales vs target, brand WBR, marketplace pricing, demand forecasting, inventory, customer segmentation, Service BU forecasting and a data view. The live version is in the report above.</p></div>
+      <dl class="facts">
+        <div><dt>Files</dt><dd><a href="https://github.com/aniketvpatil1144/quick-commerce-sales-analysis">Data, DAX and theme on GitHub</a></dd></div>
+        <div><dt>Model</dt><dd>Star schema: 4 fact tables, 4 dimension tables</dd></div>
+        <div><dt>Skills</dt><dd>Data modeling, DAX time intelligence, Power Query cleaning, drill-through, bookmarks</dd></div>
+        <div><dt>Users</dt><dd>Leadership, category, marketing and inventory teams</dd></div>
+      </dl>
+    </div>
+    <h4 class="h5" style="margin-top:0">Data model: click a table</h4>
+    <div class="model">
+      <div class="col l"><button class="tb" type="button" data-tb="dim_date"><b>dim_date</b><small>Calendar</small></button><button class="tb" type="button" data-tb="dim_product"><b>dim_product</b><small>SKUs and prices</small></button></div>
+      <div class="col"><button class="tb fact on" type="button" data-tb="fact_sales"><b>fact_sales</b><small>One row per order line</small></button><button class="tb fact" type="button" data-tb="fact_inventory"><b>fact_inventory</b><small>Daily stock snapshot</small></button><button class="tb fact" type="button" data-tb="fact_targets"><b>fact_targets</b><small>Monthly GMV targets</small></button><button class="tb fact" type="button" data-tb="fact_ads"><b>fact_ads</b><small>Daily ad spend</small></button></div>
+      <div class="col r"><button class="tb" type="button" data-tb="dim_city"><b>dim_city</b><small>City and region</small></button><button class="tb" type="button" data-tb="dim_platform"><b>dim_platform</b><small>Sales app</small></button></div>
+    </div>
+    <div class="tcols" id="tcols"></div>
+    <h4 class="h5">Key DAX measures</h4>
+    <div class="qs" id="ds"></div>
+    <p class="qx" id="dx"></p>
+    <div class="code"><button class="cpy" type="button" data-copy="dsql">Copy DAX</button><pre id="dsql"></pre></div>
+    <h4 class="h5">Report pages</h4>
+    <div class="pages">
+      <a class="pg" href="#report" style="text-decoration:none"><i>Page 1</i><h4>Overview</h4><p>KPI cards with sparklines, daily GMV with 7-day average, target gauge, and cross-filtering by platform, category and city.</p></a>
+      <a class="pg" href="#report" style="text-decoration:none"><i>Page 2</i><h4>Platform and city</h4><p>Platform × city heatmap, weekly GMV by platform, top 10 products, and ad spend vs ROAS.</p></a>
+      <a class="pg" href="#report" style="text-decoration:none"><i>Page 3</i><h4>Brand WBR</h4><p>Scorecard for 16 brands: week GMV, WoW, 13-week sparkline and November RAG, with drill-down by platform.</p></a>
+      <a class="pg" href="#report" style="text-decoration:none"><i>Page 4</i><h4>Marketplaces and pricing</h4><p>Amazon, Flipkart and Myntra net GMV, price index vs growth, return rates, and a discount what-if.</p></a>
+      <a class="pg" href="#report" style="text-decoration:none"><i>Page 5</i><h4>Demand forecast</h4><p>December forecast with an 80% band, November backtest (MAPE, bias), weekday index and a buying plan.</p></a>
+      <a class="pg" href="#report" style="text-decoration:none"><i>Page 6</i><h4>Inventory health</h4><p>Lead-time and safety-stock sliders, days of cover with RAG colours, and a reorder table.</p></a>
+      <a class="pg" href="#report" style="text-decoration:none"><i>Page 7</i><h4>Customers (RFM)</h4><p>7 RFM segments, recency vs spend scatter, cohort retention heatmap and an action for each segment.</p></a>
+      <a class="pg" href="#report" style="text-decoration:none"><i>Page 8</i><h4>Service BU</h4><p>Actual vs projected vs target by vertical, 6-month trend, DSO against a 45-day policy, and CSAT.</p></a>
+      <a class="pg" href="#report" style="text-decoration:none"><i>Page 9</i><h4>Data view</h4><p>The fact_sales table behind the visuals, filtered by the slicers, with paging.</p></a>
+    </div>
+    <p class="hint">All nine pages are live in the report above.</p>
+  </article>
+
+  </div>
 </div></section>
 <style>
 #projects{background:var(--sf);border-top:1px solid var(--ln)}
@@ -333,62 +490,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .h5{font-family:"Space Grotesk";font-size:19px;margin:26px 0 12px}
 @media(max-width:860px){.ph2{grid-template-columns:1fr}.model{grid-template-columns:1fr;gap:12px}.col.l .tb::after,.col.r .tb::after{display:none}.col{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}}
 </style>
-<section class="band" id="projects"><div class="wrap">
-  <h2>SQL and Power BI projects</h2>
-  <p class="lead">Two end-to-end projects on the same quick-commerce sample data: one in SQL, one as a Power BI report.</p>
-  <div class="dnote">Demo projects with made-up sample data · not client data</div>
 
-  <article class="proj">
-    <div class="ph2">
-      <div><span class="kind">SQL · MySQL 8</span><h3>Quick-commerce sales analysis in SQL</h3>
-        <p>A brand sells on Blinkit, Zepto and Swiggy Instamart. Leadership wants answers on growth, best sellers, stock-out risk and month-to-date pace, straight from the raw order tables.</p></div>
-      <dl class="facts">
-        <div><dt>Code</dt><dd><a href="https://github.com/aniketvpatil1144/quick-commerce-sales-analysis/tree/main/sql">SQL files on GitHub</a></dd></div>
-        <div><dt>Tables</dt><dd>orders, products, inventory, purchase_orders, monthly_targets</dd></div>
-        <div><dt>Skills</dt><dd>CTEs, joins, window functions (LAG, ROW_NUMBER, running SUM), CASE logic</dd></div>
-        <div><dt>Output</dt><dd>Query results that feed the Power BI report below</dd></div>
-      </dl>
-    </div>
-    <div class="qs" id="qs"></div>
-    <p class="qx" id="qx"></p>
-    <div class="code"><button class="cpy" type="button" data-copy="qsql">Copy SQL</button><pre id="qsql"></pre></div>
-    <div class="res"><table><thead id="qh"></thead><tbody id="qb"></tbody></table></div>
-    <div class="rl"><span id="qn"></span><span>Result computed from the demo's sample data</span></div>
-  </article>
-
-  <article class="proj">
-    <div class="ph2">
-      <div><span class="kind pbi">Power BI · DAX · Power Query</span><h3>Brand performance report in Power BI</h3>
-        <p>A 5-page report for weekly and monthly business reviews: sales vs target, platform and city analysis, inventory health, Service BU forecasting and a data view. The live version is in the report above.</p></div>
-      <dl class="facts">
-        <div><dt>Files</dt><dd><a href="https://github.com/aniketvpatil1144/quick-commerce-sales-analysis">Data, DAX and theme on GitHub</a></dd></div>
-        <div><dt>Model</dt><dd>Star schema: 4 fact tables, 4 dimension tables</dd></div>
-        <div><dt>Skills</dt><dd>Data modeling, DAX time intelligence, Power Query cleaning, drill-through, bookmarks</dd></div>
-        <div><dt>Users</dt><dd>Leadership, category, marketing and inventory teams</dd></div>
-      </dl>
-    </div>
-    <h4 class="h5" style="margin-top:0">Data model: click a table</h4>
-    <div class="model">
-      <div class="col l"><button class="tb" type="button" data-tb="dim_date"><b>dim_date</b><small>Calendar</small></button><button class="tb" type="button" data-tb="dim_product"><b>dim_product</b><small>SKUs and prices</small></button></div>
-      <div class="col"><button class="tb fact on" type="button" data-tb="fact_sales"><b>fact_sales</b><small>One row per order line</small></button><button class="tb fact" type="button" data-tb="fact_inventory"><b>fact_inventory</b><small>Daily stock snapshot</small></button><button class="tb fact" type="button" data-tb="fact_targets"><b>fact_targets</b><small>Monthly GMV targets</small></button><button class="tb fact" type="button" data-tb="fact_ads"><b>fact_ads</b><small>Daily ad spend</small></button></div>
-      <div class="col r"><button class="tb" type="button" data-tb="dim_city"><b>dim_city</b><small>City and region</small></button><button class="tb" type="button" data-tb="dim_platform"><b>dim_platform</b><small>Sales app</small></button></div>
-    </div>
-    <div class="tcols" id="tcols"></div>
-    <h4 class="h5">Key DAX measures</h4>
-    <div class="qs" id="ds"></div>
-    <p class="qx" id="dx"></p>
-    <div class="code"><button class="cpy" type="button" data-copy="dsql">Copy DAX</button><pre id="dsql"></pre></div>
-    <h4 class="h5">Report pages</h4>
-    <div class="pages">
-      <a class="pg" href="#demos" style="text-decoration:none"><i>Page 1</i><h4>Overview</h4><p>KPI cards with sparklines, daily GMV with 7-day average, target gauge, and platform, category and city breakdowns that cross-filter.</p></a>
-      <a class="pg" href="#demos" style="text-decoration:none"><i>Page 2</i><h4>Platform and city</h4><p>Platform × city heatmap, weekly stacked GMV, top 10 products, and ad spend vs ROAS.</p></a>
-      <a class="pg" href="#demos" style="text-decoration:none"><i>Page 3</i><h4>Inventory health</h4><p>What-if sliders for lead time and safety stock, days-of-cover chart with RAG colours, and a reorder table.</p></a>
-      <a class="pg" href="#demos" style="text-decoration:none"><i>Page 4</i><h4>Service BU</h4><p>Actual vs projected vs target by vertical, a 6-month trend, DSO against a 45-day policy, and CSAT.</p></a>
-      <a class="pg" href="#demos" style="text-decoration:none"><i>Page 5</i><h4>Data view</h4><p>The fact_sales table itself, filtered by the slicers, with paging.</p></a>
-    </div>
-    <p class="hint">All five pages are live in the report above. Click a page card to jump to it.</p>
-  </article>
-</div></section>
 
 <style>
 #path{background:var(--sf);border-block:1px solid var(--ln)}
@@ -622,6 +724,10 @@ footer p{color:#bcd9e2;max-width:58ch;font-size:18px;margin:14px 0 28px}
     chart('c_city',{grid:{left:14,right:30,top:4,bottom:4,containLabel:true},tooltip:Object.assign({trigger:'axis',valueFormatter:fL},tip(k)),xAxis:merge(ax(k),Object.assign({type:'value'},yL)),yAxis:merge(ax(k),{type:'category',inverse:true,data:ct.map(x=>x[0]),axisLabel:{color:k.t}}),
       series:[{type:'bar',data:ct.map(x=>({value:Math.round(x[1]),itemStyle:{color:F.c>=0&&F.c!==x[2]?k.l:'#e66c37',borderRadius:[0,3,3,0]}})),label:{show:true,position:'right',color:k.m,fontSize:11,formatter:p=>(p.value/1e5).toFixed(1)+'L'}}]},
       e=>{const i=C.indexOf(e.name);F.c=F.c===i?-1:i;upd()});
+    if(a.g){const pl=P.map((n,i)=>[n,a.plat[i]]).filter((_,i)=>F.p[i]).sort((x,y)=>y[1]-x[1]),pk=a.dg.indexOf(Math.max(...a.dg)),dd=(F.m<0?0:MS[F.m])+pk,cc=[...ct][0],ca=[...cats][0];
+      ins('ins0',[`<b>${pl[0][0]}</b> brings in ${pct(pl[0][1]/a.g)} of GMV; <b>${cc[0]}</b> is the top city and <b>${ca[0]}</b> the top category.`,
+        `Best day: <b>${a.lab[pk]}</b> at ${fL(a.dg[pk])}${FEST(dd)?', in Diwali week':''}, ${pct(a.dg[pk]/(a.g/a.dg.length)-1)} above the daily average.`,
+        ach>=1?`Target met: ${pct(ach)} of ${fL(a.tg)}.`:`GMV is <b>${fL(a.tg-a.g)}</b> short of target (${pct(ach)} achieved).`])}else ins('ins0',['No data for these filters. Tick at least one platform.']);
   }
 
   /* ---------- page 1 ---------- */
@@ -645,6 +751,10 @@ footer p{color:#bcd9e2;max-width:58ch;font-size:18px;margin:14px 0 28px}
     chart('c_sku',{grid:{left:14,right:36,top:4,bottom:4,containLabel:true},tooltip:Object.assign({trigger:'axis',valueFormatter:fL},tip(k)),xAxis:merge(ax(k),Object.assign({type:'value'},yL)),
       yAxis:merge(ax(k),{type:'category',inverse:true,data:top.map(x=>x[0]),axisLabel:{color:k.t,width:narrow()?100:140,overflow:'truncate'}}),
       series:[{type:'bar',data:top.map(x=>Math.round(x[1])),itemStyle:{color:'#118dff',borderRadius:[0,3,3,0]},label:{show:true,position:'right',color:k.m,fontSize:11,formatter:p=>(p.value/1e5).toFixed(1)+'L'}}]});
+    if(a.g){const on=P.map((n,i)=>({n,r:ro[i],g:a.plat[i]})).filter((_,i)=>F.p[i]&&a.pads[i]).sort((x,y)=>y.r-x.r),hc=hd.reduce((m,x)=>x[2]>m[2]?x:m,hd[0]);
+      ins('ins1',[on.length>1?`<b>${on[0].n}</b> returns ${on[0].r.toFixed(1)}× on ads vs ${on[on.length-1].r.toFixed(1)}× for ${on[on.length-1].n}. Shifting budget toward ${on[0].n} should lift ROAS.`:`ROAS on ${on[0].n} is ${on[0].r.toFixed(1)}×.`,
+        `Biggest cell: <b>${P[hc[1]]} in ${C[hc[0]]}</b> at ${fL(hc[2])}, ${pct(hc[2]/a.g)} of filtered GMV.`,
+        `Top product <b>${esc(top[0][0])}</b> makes ${pct(top[0][1]/a.g)} of GMV; the top 3 together make ${pct(top.slice(0,3).reduce((s,x)=>s+x[1],0)/a.g)}.`])}else ins('ins1',['No data for these filters.']);
   }
 
   /* ---------- page 2: inventory ---------- */
@@ -665,6 +775,10 @@ footer p{color:#bcd9e2;max-width:58ch;font-size:18px;margin:14px 0 28px}
     chart('c_stat',{tooltip:Object.assign({trigger:'item'},tip(k)),legend:{bottom:0,textStyle:{color:k.m}},
       series:[{type:'pie',radius:['50%','76%'],center:['50%','45%'],itemStyle:{borderColor:k.bg,borderWidth:2},label:{show:true,position:'inside',color:'#fff',fontWeight:700,formatter:p=>p.value||''},data:['R','A','G'].map(s=>({name:lab[s],value:cnt(s),itemStyle:{color:col[s]}}))}]});
     $('itb').innerHTML=rows.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.cat)}</td><td class="n">${fN(r.soh)}</td><td class="n">${r.drr}</td><td class="n">${r.cv.toFixed(1)}</td><td class="n">${r.po?fN(r.po):'–'}</td><td class="n"><b>${r.rq?fN(r.rq):'–'}</b></td><td><span class="r-st ${r.st}">${lab[r.st]}</span></td></tr>`).join('');
+    const ur=rows[0];
+    ins('ins2',[`<b>${cnt('R')} product(s)</b> will run out before a ${I.l}-day delivery arrives. Most urgent: <b>${esc(ur.n)}</b>, with ${ur.cv.toFixed(1)} days of cover.`,
+      `Reordering everything flagged needs <b>${fN(rows.reduce((s,r)=>s+r.rq,0))} units</b>; ${fN(rows.filter(r=>r.st==='R').reduce((s,r)=>s+r.rq,0))} of them are for the red items.`,
+      `Cutting lead time to ${Math.max(3,I.l-3)} days would take ${rows.filter(r=>r.st==='R'&&r.cv>=Math.max(3,I.l-3)).length} product(s) out of the red.`]);
   }
 
   /* ---------- page 3: service BU ---------- */
@@ -702,6 +816,10 @@ footer p{color:#bcd9e2;max-width:58ch;font-size:18px;margin:14px 0 28px}
     chart('c_csat',{grid:{left:14,right:30,top:6,bottom:4,containLabel:true},tooltip:Object.assign({trigger:'axis',valueFormatter:v=>v+' / 5'},tip(k)),xAxis:merge(ax(k),{type:'value',min:0,max:5}),
       yAxis:merge(ax(k),{type:'category',inverse:true,data:rows.map(r=>r.n),axisLabel:{color:k.t,width:narrow()?96:140,overflow:'truncate'}}),
       series:[{type:'bar',data:rows.map(r=>({value:r.csat,itemStyle:{color:r.csat>=4.2?'#13a10e':r.csat>=3.8?'#d9b300':'#d13438',borderRadius:[0,3,3,0]}})),label:{show:true,position:'right',color:k.m,fontSize:11}}]});
+    const reds=rows.filter(r=>r.st==='R'),hiD=rows.filter(r=>r.dso>45),loC=[...rows].sort((x,y)=>x.csat-y.csat)[0];
+    ins('ins3',[reds.length?`<b>${reds.map(r=>r.n).join(', ')}</b> ${reds.length>1?'are':'is'} projected below 90% of target. Review pipeline and pending approvals first.`:`No vertical is projected below 90%; overall ${pct(ach)} of target.`,
+      hiD.length?`DSO is above the 45-day policy for <b>${hiD.map(r=>r.n).join(', ')}</b>. Chase overdue invoices before month-end.`:'All verticals collect within the 45-day policy.',
+      `Lowest client satisfaction: <b>${loC.n}</b> at ${loC.csat} / 5. Schedule account reviews there.`]);
   }
 
   /* ---------- page 4: data view ---------- */
@@ -716,22 +834,228 @@ footer p{color:#bcd9e2;max-width:58ch;font-size:18px;margin:14px 0 28px}
     const pages=Math.max(1,Math.ceil(DV.length/PS));$('dvp').textContent='Page '+(dvp+1)+' of '+fN(pages);$('dvprev').disabled=dvp===0;$('dvnext').disabled=dvp>=pages-1}
   $('dvprev').addEventListener('click',()=>{dvp--;drawDV()});$('dvnext').addEventListener('click',()=>{dvp++;drawDV()});
 
-  /* ---------- page switching ---------- */
-  let PG=0;
-  const tabs=[...$('rtabs').children];
-  tabs.forEach(t=>t.addEventListener('click',()=>{PG=+t.dataset.p;tabs.forEach(b=>b.setAttribute('aria-selected',b===t));for(let i=0;i<5;i++)$('pg'+i).hidden=i!==PG;
-    $('rslc').classList.toggle('off',PG===2||PG===3);render();requestAnimationFrame(()=>Object.values(CH).forEach(c=>c.resize()))}));
-  function render(){
-    if(!hasE&&PG<4){$('pg'+PG).querySelectorAll('.c').forEach(el=>{if(!el.textContent)el.innerHTML='<div class="r-err">Charts could not load. Try refreshing the page.</div>'})}
-    if(PG===0||PG===1){const a=agg(F.m),pv=F.m>0?agg(F.m-1):null;PG===0?page0(a,pv):page1(a)}
-    else if(PG===2)page2();else if(PG===3)page3();else page4();
+
+  /* ================= shared for new pages ================= */
+  const rnd2=(()=>{let s2=2026;return()=>(s2=(s2*16807)%2147483647)/2147483647})();
+  const ins=(id,arr)=>{const el=$(id);if(el)el.innerHTML='<b class="h">Key insights</b>'+arr.map(t=>`<p>${t}</p>`).join('')};
+  const segBtns=(id,labels,cur,cb)=>{$(id).innerHTML=labels.map((n,i)=>`<button type="button" data-v="${i}" class="${i===cur?'on':''}">${n}</button>`).join('');
+    $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.classList.toggle('on',x===b));cb(+b.dataset.v)})};
+  const sgn=v=>(v>=0?'+':'−')+pct(Math.abs(v));
+
+  /* ================= page 5: brand WBR ================= */
+  const MP=['Amazon','Flipkart','Myntra','Blinkit','Zepto','Instamart'];
+  const BCAT=['Snacks','Beverages','Breakfast','Spreads','Personal care','Home care','Fashion'];
+  const NW=13,WS=w=>dLab(w*7);
+  const BRN=Array.from({length:16},(_,i)=>{const cat=BCAT[i%7],size=(1.5+rnd2()*9)*1e5,tr=-.015+rnd2()*.045;
+    let sh=MP.map((m,j)=>{if(m==='Myntra'&&cat!=='Fashion'&&cat!=='Personal care')return 0;if(cat==='Fashion'&&j>=3)return 0;return .3+rnd2()});const ss=sh.reduce((a,b)=>a+b);sh=sh.map(x=>x/ss);
+    const wk=Array.from({length:NW},(_,w)=>MP.map((_,j)=>size*Math.pow(1+tr,w)*(w===9?1.3:1)*(.88+.24*rnd2())*sh[j]));
+    let nov=0;for(let w=9;w<NW;w++)nov+=wk[w].reduce((a,b)=>a+b,0);
+    return{n:'Brand '+String.fromCharCode(65+i),cat,wk,nov,tg:nov*(.88+.24*rnd2())}});
+  const Wb={w:12,g:0,x:true,sel:0};
+  $('wW').innerHTML=Array.from({length:7},(_,i)=>6+i).map(w=>`<option value="${w}" ${w===12?'selected':''}>Week of ${WS(w)}</option>`).join('');
+  $('wW').addEventListener('change',e=>{Wb.w=+e.target.value;page5()});
+  segBtns('wG',['All platforms','Marketplaces','Quick commerce'],0,v=>{Wb.g=v;page5()});
+  $('wX').addEventListener('change',e=>{Wb.x=e.target.checked;page5()});
+  const inG=j=>Wb.g===0||(Wb.g===1?j<3:j>=3);
+  const bw=(b,w)=>b.wk[w].reduce((s,v,j)=>s+(inG(j)?v:0),0);
+  $('wtb').addEventListener('click',e=>{const r=e.target.closest('tr[data-b]');if(r){Wb.sel=+r.dataset.b;page5()}});
+  $('wtb').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const r=e.target.closest('tr[data-b]');if(r){e.preventDefault();Wb.sel=+r.dataset.b;page5()}});
+  function page5(){
+    const k=K(),w=Wb.w;
+    let rows=BRN.map((b,i)=>{const g=bw(b,w),p=bw(b,w-1),a=b.nov/b.tg;return{i,b,g,wow:p?g/p-1:0,a,st:a>=1?'G':a>=.9?'A':'R',tr:Array.from({length:NW},(_,x)=>bw(b,x))}}).filter(r=>r.g>0);
+    if(Wb.x){const o={R:0,A:1,G:2};rows.sort((x,y)=>o[x.st]-o[y.st]||x.wow-y.wow)}else rows.sort((x,y)=>y.g-x.g);
+    if(!rows.some(r=>r.i===Wb.sel))Wb.sel=rows[0].i;
+    const tot=rows.reduce((s,r)=>s+r.g,0),prev=rows.reduce((s,r)=>s+bw(r.b,w-1),0),nov=BRN.reduce((s,b)=>s+b.nov,0),tg=BRN.reduce((s,b)=>s+b.tg,0);
+    const cnt=s=>rows.filter(r=>r.st===s).length;
+    $('kpi5').innerHTML=kc('Week GMV · '+rows.length+' brands',fL(tot),dlt(tot,prev).replace('prior month','prior week'),rows.length?Array.from({length:NW},(_,x)=>rows.reduce((s,r)=>s+r.tr[x],0)):[],'#118dff')
+      +kc('Nov GMV vs target',`<span class="${nov>=tg?'G':nov>=.9*tg?'A':'R'}">${pct(nov/tg)}</span>`,`<em class="neu">${fL(nov)} of ${fL(tg)}</em>`)
+      +kc('On or above target',cnt('G')+' brands','<em class="pos">Nov ≥ 100%</em>')+kc('Watch list',cnt('A')+' brands','<em class="neu">Nov 90–99%</em>')+kc('Below 90%',cnt('R')+' brands','<em class="neg">need an action plan</em>');
+    $('wtb').innerHTML=rows.map(r=>`<tr class="rw${r.i===Wb.sel?' sel':''}" data-b="${r.i}" tabindex="0"><td><b>${r.b.n}</b></td><td>${r.b.cat}</td><td class="n">${fL(r.g)}</td><td class="n ${r.wow>=0?'pos':'neg'}">${r.wow>=0?'▲':'▼'} ${pct(Math.abs(r.wow))}</td><td>${spark(r.tr,'#118dff')}</td><td class="n">${pct(r.a)}</td><td><span class="r-st ${r.st}">${{R:'Below 90%',A:'Watch',G:'On track'}[r.st]}</span></td></tr>`).join('');
+    chart('c_tree',{tooltip:Object.assign({trigger:'item',formatter:p=>`${esc(p.name)}<br><b>${fL(p.value)}</b> · ${pct(p.value/tot)}`},tip(k)),
+      series:[{type:'treemap',roam:false,nodeClick:false,breadcrumb:{show:false},width:'100%',height:'100%',top:0,left:0,
+        label:{show:true,formatter:p=>p.name+'\n'+pct(p.value/tot),fontSize:12,fontWeight:600,color:'#fff',lineHeight:16},upperLabel:{show:false},
+        itemStyle:{borderColor:k.bg,borderWidth:2,gapWidth:2},
+        data:rows.map(r=>({name:r.b.n,value:Math.round(r.g),itemStyle:{color:PAL[BCAT.indexOf(r.b.cat)%PAL.length],opacity:r.i===Wb.sel?1:.78,borderColor:r.i===Wb.sel?'#f2c811':k.bg,borderWidth:r.i===Wb.sel?3:2}}))}]},
+      e=>{const r=rows.find(x=>x.b.n===e.name);if(r){Wb.sel=r.i;page5()}});
+    const b=BRN[Wb.sel],js=MP.map((_,j)=>j).filter(j=>inG(j)&&b.wk.some(x=>x[j]>0));
+    $('wbt').textContent=b.n+' ('+b.cat+'): weekly GMV by platform';
+    const tl=Array.from({length:NW},(_,x)=>bw(b,x)),ma=tl.map((_,i)=>{const s=tl.slice(Math.max(0,i-3),i+1);return Math.round(s.reduce((x,y)=>x+y,0)/s.length)});
+    chart('c_wbr',{grid:{left:8,right:10,top:34,bottom:4,containLabel:true},legend:{top:0,textStyle:{color:k.m},type:'scroll'},tooltip:Object.assign({trigger:'axis',valueFormatter:fL},tip(k)),
+      xAxis:merge(ax(k),{type:'category',data:Array.from({length:NW},(_,x)=>WS(x)),axisLabel:{hideOverlap:true}}),yAxis:merge(ax(k),Object.assign({type:'value'},yL)),
+      series:[...js.map(j=>({name:MP[j],type:'bar',stack:'b',data:b.wk.map(x=>Math.round(x[j])),itemStyle:{color:PAL[j]},emphasis:{focus:'series'},markArea:j===js[0]?{silent:true,itemStyle:{color:dark()?'#f2c81118':'#f2c81130'},data:[[{xAxis:WS(Wb.w)},{xAxis:WS(Wb.w)}]]}:undefined})),
+        {name:'4-week average',type:'line',data:ma,symbol:'none',smooth:true,lineStyle:{width:3,color:k.t,type:'dashed'},itemStyle:{color:k.t}}]});
+    if(rows.length){const big=[...rows].sort((x,y)=>y.g-x.g)[0],up=[...rows].sort((x,y)=>y.wow-x.wow)[0],dn=[...rows].sort((x,y)=>x.wow-y.wow)[0];
+      ins('ins5',[`<b>${big.b.n}</b> is the largest brand this week at ${fL(big.g)} (${pct(big.g/tot)} of GMV).`,
+        `Biggest mover: <b>${up.b.n}</b> ${sgn(up.wow)} week on week; <b>${dn.b.n}</b> fell ${pct(Math.abs(dn.wow))}.`,
+        cnt('R')?`<b>${cnt('R')} brand(s)</b> finished November below 90% of target: ${rows.filter(r=>r.st==='R').map(r=>r.b.n).join(', ')}.`:'Every brand finished November at 90% of target or better.'])}
   }
+
+  /* ================= page 6: marketplaces and pricing ================= */
+  const MK=['Amazon','Flipkart','Myntra'];
+  const MPR=[["Men's cotton T-shirt",'Fashion',599],["Women's printed kurta",'Fashion',899],['Running shoes','Fashion',2499],['Face wash 100ml','Personal care',249],['Protein bar, pack of 6','Snacks',299],['Peanut butter 1kg','Spreads',449],['Green tea, 100 bags','Beverages',399],['Muesli 750g','Breakfast',349]];
+  const ML=[];
+  MPR.forEach(([n,cat,price])=>MK.forEach((mk,mi)=>{if(mk==='Myntra'&&cat!=='Fashion'&&cat!=='Personal care')return;const fa=cat==='Fashion';
+    const disc=fa?.2+.2*rnd2():.05+.15*rnd2(),comp=price*(1-disc)*(.85+.3*rnd2()),pi=price*(1-disc)/comp;
+    const ret=fa?.18+.14*rnd2():cat==='Personal care'?.05+.04*rnd2():.015+.035*rnd2(),u0=(price<500?900:price<1000?420:160)*(.6+rnd2()*.8)*[1.2,1,.8][mi];
+    const g=.1-.8*(pi-1)+(rnd2()-.5)*.1;
+    ML.push({n,cat,mk,price,disc,comp,pi,ret,rating:+(3.6+rnd2()).toFixed(1),el:-(0.8+rnd2()*1.6),g,u:[u0,u0*(1+g),u0*(1+g)*(1+g)].map(Math.round)})}));
+  const net=(r,m)=>r.u[m]*r.price*(1-r.disc)*(1-r.ret);
+  const Mk={m:-1,d:0};
+  segBtns('mM',['All',...MK],0,v=>{Mk.m=v-1;page6()});
+  $('mD').addEventListener('input',e=>{Mk.d=+e.target.value;page6()});
+  const act=r=>r.pi>1.08&&r.g<0?'Priced above market and sales falling: test a lower price':r.ret>.25?'High returns: fix size chart and product images':r.pi<.93&&r.g>.05?'Below market and growing: room to reduce discount':r.rating<4?'Rating under 4: review customer feedback':'Hold price, keep monitoring';
+  function page6(){
+    const k=K(),rows=ML.filter(r=>Mk.m<0||r.mk===MK[Mk.m]),uw=rows.reduce((s,r)=>s+r.u[2],0);
+    $('mDv').textContent=(Mk.d>0?'+':'')+Mk.d+' pts';
+    const n2=rows.reduce((s,r)=>s+net(r,2),0),n1=rows.reduce((s,r)=>s+net(r,1),0);
+    const wavg=f=>rows.reduce((s,r)=>s+f(r)*r.u[2],0)/uw;
+    $('kpi6').innerHTML=kc('Nov net GMV',fL(n2),dlt(n2,n1),[0,1,2].map(m=>rows.reduce((s,r)=>s+net(r,m),0)),'#118dff')+kc('Avg discount',pct(wavg(r=>r.disc)),'<em class="neu">weighted by units</em>')
+      +kc('Return rate',pct(wavg(r=>r.ret)),`<em class="${wavg(r=>r.ret)>.12?'neg':'pos'}">of units sold</em>`)+kc('Avg rating',wavg(r=>r.rating).toFixed(2)+' ★','<em class="neu">out of 5</em>')
+      +kc('Price index',wavg(r=>r.pi).toFixed(2),'<em class="neu">1.00 = competitor price</em>');
+    const ms=MK.filter((_,i)=>Mk.m<0||i===Mk.m);
+    chart('c_mkt',{grid:{left:8,right:10,top:30,bottom:4,containLabel:true},legend:{top:0,textStyle:{color:k.m}},tooltip:Object.assign({trigger:'axis',valueFormatter:fL},tip(k)),
+      xAxis:merge(ax(k),{type:'category',data:['Sep 2026','Oct 2026','Nov 2026']}),yAxis:merge(ax(k),Object.assign({type:'value'},yL)),
+      series:ms.map(mk=>({name:mk,type:'bar',data:[0,1,2].map(m=>Math.round(ML.filter(r=>r.mk===mk).reduce((s,r)=>s+net(r,m),0))),itemStyle:{color:{Amazon:'#e66c37',Flipkart:'#118dff',Myntra:'#e044a7'}[mk],borderRadius:[3,3,0,0]}}))});
+    const mx=Math.max(...rows.map(r=>net(r,2)));
+    chart('c_px',{grid:{left:8,right:16,top:30,bottom:4,containLabel:true},legend:{top:0,textStyle:{color:k.m}},tooltip:Object.assign({trigger:'item',formatter:p=>{const r=p.data.r;return `<b>${esc(r.n)}</b> · ${r.mk}<br>Price index ${r.pi.toFixed(2)}<br>Units MoM ${sgn(r.g)}<br>Nov net GMV ${fL(net(r,2))}`}},tip(k)),
+      xAxis:merge(ax(k),{type:'value',name:'price index',nameLocation:'middle',nameGap:24,nameTextStyle:{color:k.m},min:v=>Math.min(.8,Math.floor(v.min*20)/20),max:v=>Math.max(1.2,Math.ceil(v.max*20)/20)}),
+      yAxis:merge(ax(k),{type:'value',name:'units MoM',nameTextStyle:{color:k.m},axisLabel:{formatter:v=>Math.round(v*100)+'%'}}),
+      series:ms.map(mk=>({name:mk,type:'scatter',data:rows.filter(r=>r.mk===mk).map(r=>({value:[+r.pi.toFixed(3),+r.g.toFixed(3)],r,symbolSize:10+26*Math.sqrt(net(r,2)/mx)})),itemStyle:{color:{Amazon:'#e66c37',Flipkart:'#118dff',Myntra:'#e044a7'}[mk],opacity:.85,borderColor:k.bg,borderWidth:1},
+        markLine:mk===ms[0]?{symbol:'none',silent:true,label:{show:false},lineStyle:{color:k.m,type:'dashed'},data:[{xAxis:1},{yAxis:0}]}:undefined}))});
+    const cats=[...new Set(rows.map(r=>r.cat))].map(c=>{const rr=rows.filter(r=>r.cat===c),u=rr.reduce((s,r)=>s+r.u[2],0);return[c,rr.reduce((s,r)=>s+r.ret*r.u[2],0)/u]}).sort((x,y)=>y[1]-x[1]);
+    chart('c_ret',{grid:{left:14,right:40,top:6,bottom:4,containLabel:true},tooltip:Object.assign({trigger:'axis',valueFormatter:v=>v+'%'},tip(k)),xAxis:merge(ax(k),{type:'value',axisLabel:{formatter:'{value}%'}}),
+      yAxis:merge(ax(k),{type:'category',inverse:true,data:cats.map(c=>c[0]),axisLabel:{color:k.t}}),
+      series:[{type:'bar',data:cats.map(c=>({value:+(c[1]*100).toFixed(1),itemStyle:{color:c[1]>.2?'#d13438':c[1]>.08?'#d9b300':'#118dff',borderRadius:[0,3,3,0]}})),label:{show:true,position:'right',color:k.m,fontSize:11,formatter:'{c}%'}}]});
+    const wi=rows.map(r=>{const d2=Math.min(.7,Math.max(0,r.disc+Mk.d/100)),pc=(1-d2)/(1-r.disc)-1,u2=Math.max(0,r.u[2]*(1+r.el*pc));return{r,cur:net(r,2),pro:u2*r.price*(1-d2)*(1-r.ret),u2}}).sort((x,y)=>y.cur-x.cur);
+    const cT=wi.reduce((s,x)=>s+x.cur,0),pT=wi.reduce((s,x)=>s+x.pro,0),uT=wi.reduce((s,x)=>s+x.u2,0);
+    $('mwh').textContent=Mk.d===0?'Move the "Extra discount" slider to simulate a price change. Each product uses its own price elasticity.':`${Mk.d>0?'Deeper':'Shallower'} discount by ${Math.abs(Mk.d)} pts → units ${sgn(uT/uw-1)}, net GMV ${sgn(pT/cT-1)} (${fL(pT)} vs ${fL(cT)}).`;
+    chart('c_wif',{grid:{left:14,right:16,top:30,bottom:4,containLabel:true},legend:{top:0,textStyle:{color:k.m}},tooltip:Object.assign({trigger:'axis',valueFormatter:fL},tip(k)),
+      xAxis:merge(ax(k),Object.assign({type:'value'},yL)),yAxis:merge(ax(k),{type:'category',inverse:true,data:wi.map(x=>x.r.n.split(',')[0]+' · '+x.r.mk),axisLabel:{color:k.t,width:narrow()?110:170,overflow:'truncate'}}),
+      series:[{name:'Current (Nov)',type:'bar',data:wi.map(x=>Math.round(x.cur)),itemStyle:{color:dark()?'#605e5c':'#c8c6c4'}},{name:'Projected',type:'bar',data:wi.map(x=>({value:Math.round(x.pro),itemStyle:{color:x.pro>=x.cur?'#107c10':'#d13438'}}))}]});
+    $('mtb').innerHTML=[...rows].sort((x,y)=>(act(x)==='Hold price, keep monitoring')-(act(y)==='Hold price, keep monitoring')||y.pi-x.pi).map(r=>`<tr><td>${esc(r.n)}</td><td>${r.mk}</td><td class="n">₹${fN(r.price*(1-r.disc))}</td><td class="n">₹${fN(r.comp)}</td><td class="n ${r.pi>1.05?'neg':r.pi<.95?'pos':''}">${r.pi.toFixed(2)}</td><td class="n">${pct(r.disc)}</td><td class="n ${r.g>=0?'pos':'neg'}">${sgn(r.g)}</td><td class="n ${r.ret>.25?'neg':''}">${pct(r.ret)}</td><td class="n">${r.rating}</td><td class="wr">${act(r)}</td></tr>`).join('');
+    const over=rows.filter(r=>r.pi>1.08&&r.g<0),hr=rows.filter(r=>r.ret>.25);
+    ins('ins6',[`<b>${cats[0][0]}</b> has the highest return rate at ${pct(cats[0][1])}${cats[0][0]==='Fashion'?', which is normal for apparel but still worth fixing size guidance':''}.`,
+      over.length?`<b>${over.length} listing(s)</b> are priced above competitors and losing units: ${over.slice(0,3).map(r=>esc(r.n)+' on '+r.mk).join('; ')}.`:'No listing is both overpriced and declining.',
+      `Net GMV is ${sgn(n2/n1-1)} month on month after returns${hr.length?`; ${hr.length} listing(s) return more than 25% of units`:''}.`]);
+  }
+
+  /* ================= page 7: demand forecast ================= */
+  const DU=SK.map((_,s)=>{const a=new Array(ND).fill(0);for(let d=0;d<ND;d++)for(let p=0;p<NP;p++)for(let c=0;c<NC;c++)a[d]+=U[ix(d,p,c,s)];return a});
+  const DALL=Array.from({length:ND},(_,d)=>DU.reduce((s,a)=>s+a[d],0));
+  const FEST=d=>Math.abs(d-68)<=3,WDN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  function fit(arr,end,m){
+    const ws=Array(7).fill(0),wn=Array(7).fill(0);let tot=0,n=0;
+    for(let d=0;d<end;d++)if(!FEST(d)){const w=DT(d).getDay();ws[w]+=arr[d];wn[w]++;tot+=arr[d];n++}
+    const mean=tot/n,wi=ws.map((s,i)=>wn[i]?s/wn[i]/mean:1),ds=d=>arr[d]/wi[DT(d).getDay()];
+    const win=(a,b)=>{let s=0,q=0;for(let d=a;d<b;d++)if(!FEST(d)){s+=m===1?ds(d):arr[d];q++}return q?s/q:0};
+    const last=win(end-28,end),prev=win(end-56,end-28);let t=m===1&&prev?Math.pow(last/prev,1/28):1;t=Math.min(1.01,Math.max(.995,t));
+    return{wi,f:h=>m===1?last*Math.pow(t,h+14)*wi[DT(end+h).getDay()]:last}}
+  function model(arr,m){
+    const bt=fit(arr,61,m);let ae=0,n=0,sf=0,sa=0;const bv=[],rr=[];
+    for(let d=61;d<ND;d++){const f=bt.f(d-61),a=arr[d];bv.push(f);sf+=f;sa+=a;if(a>0){ae+=Math.abs(a-f)/a;n++;rr.push((a-f)/f)}}
+    const mr=rr.reduce((s,x)=>s+x,0)/rr.length,sd=Math.sqrt(rr.reduce((s,x)=>s+(x-mr)**2,0)/rr.length);
+    const fc=fit(arr,ND,m);return{mape:ae/n,bias:(sf-sa)/sa,sd,bv,fc,dec:Array.from({length:31},(_,h)=>fc.f(h))}}
+  const Fc={s:-1,h:30,m:1};
+  $('fS').innerHTML='<option value="-1">All products</option>'+SK.map((s,i)=>`<option value="${i}">${esc(s[0])}</option>`).join('');
+  $('fS').addEventListener('change',e=>{Fc.s=+e.target.value;page7()});
+  segBtns('fH',['Next 14 days','Next 30 days'],1,v=>{Fc.h=v?30:14;page7()});
+  segBtns('fMd',['28-day average','Seasonal + trend'],1,v=>{Fc.m=v;page7()});
+  function page7(){
+    const k=K(),arr=Fc.s<0?DALL:DU[Fc.s],M=model(arr,Fc.m),alt=model(arr,1-Fc.m),H=Fc.h,fcv=M.dec.slice(0,H);
+    const nov=arr.slice(61).reduce((a,b)=>a+b,0),fsum=fcv.reduce((a,b)=>a+b,0);
+    const wiArr=[1,2,3,4,5,6,0].map(i=>M.fc.wi[i]),pk=[1,2,3,4,5,6,0][wiArr.indexOf(Math.max(...wiArr))];
+    $('kpi7').innerHTML=kc('Forecast, next '+H+' days',fN(fsum)+' units',`<em class="${fsum/H>=nov/30?'pos':'neg'}">${sgn((fsum/H)/(nov/30)-1)} per day vs Nov</em>`,fcv,'#118dff')
+      +kc('Backtest accuracy',pct(1-M.mape),'<em class="neu">100% − MAPE on Nov</em>')+kc('Backtest MAPE',pct(M.mape),`<em class="neu">other method: ${pct(alt.mape)}</em>`)
+      +kc('Bias',sgn(M.bias),`<em class="${Math.abs(M.bias)<.05?'pos':'neg'}">${M.bias>0?'forecast ran high':'forecast ran low'}</em>`)+kc('Peak weekday',WDN[pk],`<em class="neu">index ${Math.round(M.fc.wi[pk]*100)}</em>`);
+    const labs=[...Array.from({length:ND},(_,d)=>dLab(d)),...Array.from({length:H},(_,h)=>dLab(ND+h))];
+    const nul=n=>Array(n).fill(null),lo=fcv.map(f=>Math.max(0,Math.round(f*(1-1.28*M.sd)))),hi=fcv.map(f=>Math.round(f*(1+1.28*M.sd)));
+    chart('c_fc',{grid:{left:8,right:12,top:30,bottom:4,containLabel:true},legend:{top:0,textStyle:{color:k.m},data:['Actual','Backtest (Nov)','Forecast']},tooltip:Object.assign({trigger:'axis',valueFormatter:v=>v==null?'–':fN(v)+' units'},tip(k)),
+      xAxis:merge(ax(k),{type:'category',data:labs,boundaryGap:false,axisLabel:{hideOverlap:true}}),yAxis:merge(ax(k),{type:'value'}),
+      series:[{name:'Actual',type:'line',data:arr.map(Math.round),symbol:'none',lineStyle:{width:2,color:dark()?'#c8c6c4':'#605e5c'},itemStyle:{color:dark()?'#c8c6c4':'#605e5c'},
+          markArea:{silent:true,itemStyle:{color:dark()?'#e044a722':'#e044a716'},label:{show:true,color:k.m,fontSize:11,position:'insideTop'},data:[[{name:'Diwali week',xAxis:dLab(65)},{xAxis:dLab(71)}]]}},
+        {name:'Backtest (Nov)',type:'line',data:[...nul(61),...M.bv.map(Math.round)],symbol:'none',lineStyle:{width:2,type:'dashed',color:'#e66c37'},itemStyle:{color:'#e66c37'}},
+        {name:'band',type:'line',data:[...nul(ND),...lo],stack:'band',symbol:'none',lineStyle:{opacity:0},tooltip:{show:false}},
+        {name:'band2',type:'line',data:[...nul(ND),...hi.map((h,i)=>h-lo[i])],stack:'band',symbol:'none',lineStyle:{opacity:0},areaStyle:{color:'#118dff33'},tooltip:{show:false}},
+        {name:'Forecast',type:'line',data:[...nul(ND),...fcv.map(Math.round)],symbol:'circle',symbolSize:4,lineStyle:{width:3,color:'#118dff'},itemStyle:{color:'#118dff'}}]});
+    chart('c_wd',{grid:{left:8,right:8,top:20,bottom:4,containLabel:true},tooltip:Object.assign({trigger:'axis',valueFormatter:v=>v},tip(k)),xAxis:merge(ax(k),{type:'category',data:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],axisLabel:{color:k.t}}),
+      yAxis:merge(ax(k),{type:'value',min:v=>Math.floor(v.min/10)*10-10}),series:[{type:'bar',data:wiArr.map(v=>({value:Math.round(v*100),itemStyle:{color:v>=1.05?'#118dff':dark()?'#605e5c':'#a19f9d',borderRadius:[3,3,0,0]}})),label:{show:true,position:'top',color:k.m,fontSize:11},markLine:{symbol:'none',silent:true,label:{show:false},lineStyle:{color:k.m,type:'dashed'},data:[{yAxis:100}]}}]});
+    const tr=SK.map((s,i)=>{const m=model(DU[i],Fc.m),dec=m.dec.reduce((a,b)=>a+b,0),soh=IV[i].soh;return{n:s[0],nov:DU[i].slice(61).reduce((a,b)=>a+b,0),m,dec,soh,ord:Math.max(0,Math.round(dec+7*dec/31-soh)),i}}).sort((a,b)=>b.ord-a.ord);
+    $('ftb').innerHTML=tr.map(r=>`<tr${r.i===Fc.s?' class="sel"':''}><td>${esc(r.n)}</td><td class="n">${fN(r.dec)}</td><td class="n">${fN(r.soh)}</td><td class="n"><b>${fN(r.ord)}</b></td><td class="n">${fN(r.nov)}</td><td class="n ${r.m.mape>.2?'neg':''}">${pct(r.m.mape)}</td><td class="n">${sgn(r.m.bias)}</td></tr>`).join('');
+    let fe=0,fn=0,ne=0,nn=0;for(let d=61;d<ND;d++){const e=Math.abs(arr[d]-M.bv[d-61])/arr[d];if(FEST(d)){fe+=e;fn++}else{ne+=e;nn++}}
+    ins('ins7',[`The <b>${Fc.m?'seasonal + trend':'28-day average'}</b> method scored ${pct(M.mape)} MAPE on November, vs ${pct(alt.mape)} for the ${Fc.m?'28-day average':'seasonal + trend'} method.`,
+      `Diwali week drove most of the error: ${pct(fe/fn)} on those days vs ${pct(ne/nn)} on normal days. Festive spikes need a separate uplift factor.`,
+      `Order first: <b>${esc(tr[0].n)}</b> (${fN(tr[0].ord)} units), then ${esc(tr[1].n)} and ${esc(tr[2].n)}.`]);
+  }
+
+  /* ================= page 8: customers RFM ================= */
+  const CMo=['Jun','Jul','Aug','Sep','Oct','Nov'],CMD=[30,31,31,30,31,30],CW8=[.12,.13,.15,.17,.21,.22];
+  const CU=Array.from({length:2400},()=>{let r=rnd2(),c=0,acc=CW8[0];while(r>acc&&c<5){c++;acc+=CW8[c]}const L=rnd2(),act=[];
+    for(let m=c;m<6;m++)if(m===c||rnd2()<(.12+.5*L)*Math.pow(.9,m-c-1))act.push(m);
+    let o=0,sp=0;act.forEach(()=>{const n=1+(rnd2()<.3*L?1:0)+(rnd2()<.1*L?1:0);o+=n;for(let q=0;q<n;q++)sp+=250+rnd2()*650});
+    const lm=act[act.length-1],last=new Date(2026,5+lm,1+Math.floor(rnd2()*CMD[lm]));return{c,act,F:o,M:sp,R:Math.round((new Date(2026,11,1)-last)/864e5)}});
+  [...CU.keys()].sort((a,b)=>CU[b].M-CU[a].M).forEach((id,r)=>CU[id].Ms=5-Math.floor(r*5/CU.length));
+  CU.forEach(u=>{u.Rs=u.R<=30?5:u.R<=60?4:u.R<=90?3:u.R<=150?2:1;u.Fs=u.F>=6?5:u.F>=4?4:u.F;u.Fs=Math.min(u.Fs,5);
+    u.s=(u.Rs>=4&&u.Fs>=4)?0:(u.Fs>=3&&u.Rs>=3)?1:(u.Rs>=4&&u.Fs>=2)?2:(u.Rs>=4)?3:(u.Rs===3)?4:(u.Fs>=2)?5:6});
+  const SEG=['Champions','Loyal','Promising','New','Need attention','At risk','Hibernating'],SGC=['#107c10','#118dff','#197278','#744ec2','#d9b300','#e66c37','#8a8886'];
+  const SACT=['Reward them: early access, referral codes and samples. Avoid blanket discounts; they already buy.','Upsell bundles and subscribe-and-save; ask for reviews and ratings.','Build the habit: bundle offers and a loyalty-points nudge after the second order.','Nudge a second order within 14 days with a small, time-bound coupon and a how-to-use message.','Send reminders based on their last purchase, with a limited-time offer to restart the habit.','Win-back now: these customers used to order often. Start with the highest spenders, with a personal offer.','Low-cost reactivation only (email or push). Keep them out of paid retargeting to save ad budget.'];
+  const Cs={sel:5};
+  function page8(){
+    const k=K(),N=CU.length,rev=CU.reduce((s,u)=>s+u.M,0),cnt=SEG.map((_,i)=>CU.filter(u=>u.s===i)),act30=CU.filter(u=>u.R<=30).length,rep=CU.filter(u=>u.F>=2).length,old=CU.filter(u=>u.c<=2),ch=old.filter(u=>u.R>90).length;
+    $('kpi8').innerHTML=kc('Customers',fN(N),'<em class="neu">first order Jun–Nov 2026</em>')+kc('Active in last 30 days',fN(act30),`<em class="neu">${pct(act30/N)} of customers</em>`)
+      +kc('Repeat rate',pct(rep/N),'<em class="neu">2 or more orders</em>')+kc('Revenue per customer','₹'+fN(rev/N),`<em class="neu">${(CU.reduce((s,u)=>s+u.F,0)/N).toFixed(1)} orders each</em>`)
+      +kc('Churned (90+ days)',pct(ch/old.length),'<em class="neg">of Jun–Aug customers</em>');
+    const pc=cnt.map(a=>a.length/N*100),pr=cnt.map(a=>a.reduce((s,u)=>s+u.M,0)/rev*100);
+    chart('c_seg',{grid:{left:14,right:30,top:30,bottom:4,containLabel:true},legend:{top:0,textStyle:{color:k.m}},tooltip:Object.assign({trigger:'axis',valueFormatter:v=>v+'%'},tip(k)),
+      xAxis:merge(ax(k),{type:'value',axisLabel:{formatter:'{value}%'}}),yAxis:merge(ax(k),{type:'category',inverse:true,data:SEG,axisLabel:{color:k.t,fontWeight:600}}),
+      series:[{name:'% of customers',type:'bar',itemStyle:{color:'#a19f9d'},data:pc.map((v,i)=>({value:+v.toFixed(1),itemStyle:{color:SGC[i],opacity:Cs.sel===i?.55:.3}}))},{name:'% of revenue',type:'bar',itemStyle:{color:k.t},data:pr.map((v,i)=>({value:+v.toFixed(1),itemStyle:{color:SGC[i],opacity:Cs.sel===i?1:.75,borderColor:Cs.sel===i?k.t:'transparent',borderWidth:Cs.sel===i?1.5:0}})),label:{show:true,position:'right',color:k.m,fontSize:11,formatter:'{c}%'}}]},
+      e=>{Cs.sel=SEG.indexOf(e.name);page8()});
+    const smp=CU.slice(0,600);
+    chart('c_rfm',{grid:{left:8,right:16,top:34,bottom:20,containLabel:true},legend:{top:0,type:'scroll',textStyle:{color:k.m}},tooltip:Object.assign({trigger:'item',formatter:p=>`${esc(p.seriesName)}<br>Last order ${p.value[0]} days ago<br>Spend ₹${fN(p.value[1])} · ${p.data.f} orders`},tip(k)),
+      xAxis:merge(ax(k),{type:'value',name:'days since last order',nameLocation:'middle',nameGap:26,nameTextStyle:{color:k.m},inverse:true}),yAxis:merge(ax(k),{type:'log',axisLabel:{formatter:v=>v>=1000?(v/1000)+'k':v}}),
+      series:SEG.map((n,i)=>({name:n,type:'scatter',symbolSize:7,data:smp.filter(u=>u.s===i).map(u=>({value:[u.R,Math.round(u.M)],f:u.F})),itemStyle:{color:SGC[i],opacity:Cs.sel===i?.95:.18}}))},
+      e=>{Cs.sel=SEG.indexOf(e.seriesName);page8()});
+    const hd=[];CMo.forEach((_,c)=>{const co=CU.filter(u=>u.c===c);for(let q=0;q<6-c;q++)hd.push([q,c,+(co.filter(u=>u.act.includes(c+q)).length/co.length*100).toFixed(1)])});
+    chart('c_coh',{grid:{left:8,right:10,top:4,bottom:40,containLabel:true},tooltip:Object.assign({trigger:'item',formatter:p=>`${CMo[p.value[1]]} cohort · month ${p.value[0]}<br><b>${p.value[2]}%</b> ordered`},tip(k)),
+      xAxis:{type:'category',data:['M0','M1','M2','M3','M4','M5'],axisLabel:{color:k.t},axisLine:{show:false},axisTick:{show:false}},yAxis:{type:'category',data:CMo.map(m=>m+' 2026'),inverse:true,axisLabel:{color:k.t},axisLine:{show:false},axisTick:{show:false}},
+      visualMap:{show:false,min:0,max:45,inRange:{color:dark()?['#1d2b3a','#118dff']:['#e6f2ff','#12239e']}},
+      series:[{type:'heatmap',data:hd.map(x=>({value:x,label:{color:x[2]>25||dark()?'#fff':'#12239e'}})),label:{show:true,fontSize:12,fontWeight:600,formatter:p=>p.value[0]===0?'100%':Math.round(p.value[2])+'%'},itemStyle:{borderColor:k.bg,borderWidth:2}}]});
+    const S=cnt[Cs.sel],sr=S.reduce((s,u)=>s+u.M,0);
+    $('segt').textContent='Recommended action: '+SEG[Cs.sel];
+    $('segact').innerHTML=`<p class="big" style="color:${SGC[Cs.sel]}">${fN(S.length)} customers</p><p>${pct(S.length/N)} of customers · ${pct(sr/rev)} of revenue</p>
+      <dl><div><dt>Avg days since order</dt><dd>${Math.round(S.reduce((s,u)=>s+u.R,0)/S.length)}</dd></div><div><dt>Avg orders</dt><dd>${(S.reduce((s,u)=>s+u.F,0)/S.length).toFixed(1)}</dd></div><div><dt>Avg spend</dt><dd>₹${fN(sr/S.length)}</dd></div></dl>
+      <p class="todo">${SACT[Cs.sel]}</p><p class="hint" style="margin-top:8px">Click another segment in either chart to switch.</p>`;
+    const m1=CMo.slice(0,5).map((_,c)=>{const co=CU.filter(u=>u.c===c);return co.filter(u=>u.act.includes(c+1)).length/co.length}),avgM1=m1.reduce((a,b)=>a+b,0)/m1.length;
+    ins('ins8',[`<b>Champions</b> are ${pct(pc[0]/100)} of customers but bring in ${pct(pr[0]/100)} of revenue.`,
+      `<b>${fN(cnt[5].length)} customers are at risk</b>, worth ${fL(cnt[5].reduce((s,u)=>s+u.M,0))} in past spend. They're the first win-back target.`,
+      `On average ${pct(avgM1)} of a cohort orders again the next month; most drop-off happens in month 1.`]);
+  }
+
+  /* ---------- page switching ---------- */
+  let PG=0;const SALES=[0,1,4];
+  const tabs=[...$('rtabs').children];
+  tabs.forEach(t=>t.addEventListener('click',()=>{PG=+t.dataset.p;tabs.forEach(b=>b.setAttribute('aria-selected',b===t));document.querySelectorAll('.r-pg').forEach(p=>p.hidden=p.id!=='pg'+PG);
+    $('rslc').classList.toggle('off',!SALES.includes(PG));render();requestAnimationFrame(()=>Object.values(CH).forEach(c=>c.resize()))}));
+  function render(){
+    if(!hasE&&PG!==4){$('pg'+PG).querySelectorAll('.c').forEach(el=>{if(!el.textContent)el.innerHTML='<div class="r-err">Charts could not load. Try refreshing the page.</div>'})}
+    if(PG===0||PG===1){const a=agg(F.m),pv=F.m>0?agg(F.m-1):null;PG===0?page0(a,pv):page1(a)}
+    else ({2:page2,3:page3,4:page4,5:page5,6:page6,7:page7,8:page8})[PG]();
+  }
+  $('rftog').addEventListener('click',()=>{const o=$('rslc').classList.toggle('open');$('rftog').setAttribute('aria-expanded',o);$('rftog').textContent=o?'Hide filters':'Filters'});
+  tabs.forEach(t=>t.addEventListener('click',()=>{$('rftog').disabled=!SALES.includes(PG);const r=$('pbi').getBoundingClientRect();if(r.top<0)$('pbi').scrollIntoView({block:'start'})}));
+  const ptb=[...document.querySelectorAll('.ptabs button')];
+  function showPP(k,scroll){if(!ptb.some(b=>b.dataset.pp===k))return;ptb.forEach(b=>b.setAttribute('aria-selected',b.dataset.pp===k));document.querySelectorAll('.pp').forEach(p=>p.hidden=p.id!=='pp-'+k);
+    if(k==='report'){render();requestAnimationFrame(()=>Object.values(CH).forEach(c=>c.resize()))}
+    if(scroll)$('projects-hub').scrollIntoView({block:'start'})}
+  ptb.forEach(b=>b.addEventListener('click',()=>{showPP(b.dataset.pp,false);try{history.replaceState(null,'','#'+b.dataset.pp)}catch(e){}}));
+  const fromHash=()=>{const h=location.hash.slice(1);if(['report','sql','powerbi'].includes(h))showPP(h,true)};
+  window.addEventListener('hashchange',fromHash);
+  document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(!l)return;const k=l.getAttribute('href').slice(1);if(!['report','sql','powerbi'].includes(k))return;e.preventDefault();showPP(k,true);try{history.replaceState(null,'','#'+k)}catch(_){}});
   function upd(){sync();dvp=0;render()}
   const roR=new ResizeObserver(()=>Object.values(CH).forEach(c=>c.resize()));roR.observe($('pbi'));
   const reTheme=()=>{Object.keys(CH).forEach(id=>{CH[id].dispose();delete CH[id]});render()};
   new MutationObserver(reTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',reTheme)}catch(e){}
-  sync();render();
+  sync();render();fromHash();
 
   /* ================= copy buttons ================= */
   document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const o=b.textContent;
@@ -894,6 +1218,28 @@ AVERAGEX (
     DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -7, DAY ),
     [Total GMV]
 )`},
+   {b:'GMV WoW %',q:'Week-on-week change for the Brand WBR scorecard.',s:`GMV WoW % =
+VAR ThisWeek = [Total GMV]
+VAR LastWeek =
+    CALCULATE ( [Total GMV], DATEADD ( dim_date[date], -7, DAY ) )
+RETURN
+    DIVIDE ( ThisWeek - LastWeek, LastWeek )`},
+   {b:'Forecast MAPE',q:'Average % error of the backtest forecast, per day.',s:`Forecast MAPE =
+AVERAGEX (
+    FILTER ( VALUES ( dim_date[date] ), [Units Sold] > 0 ),
+    DIVIDE ( ABS ( [Units Sold] - [Forecast Units] ), [Units Sold] )
+)`},
+   {b:'RFM segment',q:'Calculated column on dim_customer, from R, F and M scores (1–5).',s:`RFM Segment =
+SWITCH (
+    TRUE (),
+    dim_customer[R] >= 4 && dim_customer[F] >= 4, "Champions",
+    dim_customer[F] >= 3 && dim_customer[R] >= 3, "Loyal",
+    dim_customer[R] >= 4 && dim_customer[F] >= 2, "Promising",
+    dim_customer[R] >= 4,                         "New",
+    dim_customer[R] = 3,                          "Need attention",
+    dim_customer[F] >= 2,                         "At risk",
+    "Hibernating"
+)`},
    {b:'ROAS',q:'Return on ad spend, used on the Platform and city page.',s:`ROAS =
 DIVIDE ( [Total GMV], SUM ( fact_ads[ad_spend] ) )`},
    {b:'Days of cover',q:'Stock on hand divided by the last 30 days\' daily run rate.',s:`Days of Cover =
@@ -917,7 +1263,7 @@ RETURN
         Ach >= 0.9, "Amber",
         "Red"
     )`}];
-  const DK=/\b(VAR|RETURN|SUMX|AVERAGEX|CALCULATE|DATEADD|DIVIDE|TOTALMTD|SUM|MAX|DATESINPERIOD|SWITCH|TRUE|ISBLANK|BLANK|MONTH|DAY)\b/g;
+  const DK=/\b(VAR|RETURN|SUMX|AVERAGEX|CALCULATE|DATEADD|DIVIDE|TOTALMTD|SUM|MAX|DATESINPERIOD|SWITCH|TRUE|ISBLANK|BLANK|MONTH|DAY|FILTER|VALUES|ABS)\b/g;
   const hlD=s=>esc(s).replace(/(&quot;[^&]*&quot;)/g,'\u0001$1\u0002').split(/(\u0001[^\u0002]*\u0002)/).map(p=>p[0]==='\u0001'?`<span class="st">${p.slice(1,-1)}</span>`:p.replace(DK,'<span class="kw">$1</span>')).join('');
   $('ds').innerHTML=DX.map((d,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}">${d.b}</button>`).join('');
   function showD(i){[...$('ds').children].forEach((b,j)=>b.classList.toggle('on',j===i));$('dx').textContent=DX[i].q;$('dsql').innerHTML=hlD(DX[i].s)}
