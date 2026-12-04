@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aniket Patil Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, friendly, easy to scan in 30 seconds by a recruiter
+   IDEA: an analyst's live dashboard, the person at the centre with real KPI cards around him
+   PICTURE: portrait ringed by floating stat cards (15+ brands, 6 platforms, 40%) on a deep ink field
+   COLOUR and TYPE: ice #dff1f7, ink #06222e, hot pink #ff2e7e, teal support #19b3a6; Space Grotesk + Inter
+   LAYOUT: ink hero, quick-read strip, career path, work cards, timeline, skills, contact */
+:root{color-scheme:light dark;--bg:light-dark(#eef8fb,#041820);--sf:light-dark(#ffffff,#0a2733);--ink:light-dark(#06222e,#e4f4f9);--mute:light-dark(#3f5f6b,#9dbcc7);--pk:#ff2e7e;--pkd:light-dark(#d4105e,#ff5b9a);--tl:light-dark(#0e8f84,#3fd6c8);--ice:#dff1f7;--deep:#06222e;--ln:light-dark(#cfe4eb,#173c4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin:12px 0 32px;font-size:17px}
+a{color:inherit}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{background:var(--deep);color:var(--ice);border-bottom:1px solid #173c4a}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:9}}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding:10px max(5vw,16px)}
+.logo{font-family:"Space Grotesk";font-weight:700;font-size:19px;text-decoration:none}
+.logo i{font-style:normal;color:var(--pk)}
+.nl{display:flex;flex-wrap:wrap;gap:2px 6px}
+.nl a{text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:500;font-size:15px}
+.nl a:hover,.nl a:focus-visible{background:#ffffff18;outline:none}
+.nl a.hire{background:var(--pk);color:#fff}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Aniket Patil<i>.</i></a>
+  <div class="nl"><a href="#work">Work</a><a href="#demos">Live report</a><a href="#projects">SQL &amp; Power BI</a><a href="#path">Career</a><a href="#skills">Skills</a><a class="hire" href="#contact">Contact me</a></div>
+</div></nav>
+
+<style>
+.hero{background:var(--deep);color:var(--ice);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 78% 40%,#19b3a640,transparent 70%),radial-gradient(500px 360px at 95% 95%,#ff2e7e33,transparent 70%)}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff2a;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500}
+.pill b{width:8px;height:8px;border-radius:50%;background:#3fd6c8;box-shadow:0 0 0 4px #3fd6c833}
+.hero h1{font-size:clamp(44px,6.5vw,72px);margin:18px 0 10px}
+.hero h1 span{display:block;font-size:.42em;font-weight:500;color:#9fd9e6;margin-top:10px;line-height:1.3}
+.hero p{color:#bcd9e2;font-size:18px;max-width:54ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid currentColor;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--pk);outline-offset:3px}
+.btn.p{background:var(--pk);border-color:var(--pk);color:#fff}
+.stage{position:relative;aspect-ratio:1/1;max-width:500px;width:100%;justify-self:center}
+.ring{position:absolute;inset:9%;border-radius:50%;border:2px dashed #3fd6c866}
+.ph{position:absolute;inset:17%;border-radius:50%;overflow:hidden;border:6px solid var(--ice);background:var(--ice);box-shadow:0 30px 60px #0008}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.k{position:absolute;background:#fff;color:var(--deep);border-radius:16px;padding:10px 16px;box-shadow:0 14px 30px #0006;animation:fl 5s ease-in-out infinite}
+.k b{display:block;font-family:"Space Grotesk";font-size:clamp(22px,3vw,30px);line-height:1}
+.k small{font-size:13px;color:#3f5f6b;white-space:nowrap}
+.k1{top:4%;left:0}.k2{top:38%;right:-2%;animation-delay:-1.6s}.k3{bottom:3%;left:6%;animation-delay:-3.2s}
+.k2 b{color:#0e8f84}.k3{background:var(--pk);color:#fff}.k3 small{color:#ffe1ec}
+@keyframes fl{50%{transform:translateY(-8px)}}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}.stage{max-width:380px;order:-1}}
+</style>
+<header class="hero band" id="top"><div class="wrap hgrid">
+  <div>
+    <span class="pill"><b></b>Open to Data Analyst and BI roles</span>
+    <h1>Hi, I'm Aniket.<span>Senior Data Analyst · Power BI · SQL · E-commerce and quick-commerce analytics</span></h1>
+    <p>I turn raw marketplace data into clear dashboards that help teams decide what to stock, where to sell and which brands need attention, today.</p>
+    <div class="cta"><a class="btn p" href="#demos">Open my live report</a><a class="btn" href="https://www.linkedin.com/in/aniket-v-patil">LinkedIn</a><a class="btn" href="https://github.com/aniketvpatil1144">GitHub</a></div>
+  </div>
+  <div class="stage" aria-label="Portrait with key figures">
+    <div class="ring"></div>
+    <div class="ph"><img src="data:image/jpeg;base64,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" alt="Portrait of Aniket Patil" width="360" height="360"></div>
+    <div class="k k1"><b>15+</b><small>brands reported on</small></div>
+    <div class="k k2"><b>6</b><small>sales platforms</small></div>
+    <div class="k k3"><b>40%</b><small>less manual reporting</small></div>
+  </div>
+</div></header>
+
+<style>
+.quick{background:var(--sf);border-bottom:1px solid var(--ln)}
+.qg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.q{padding:4px 0 4px 20px;border-left:4px solid var(--tl)}
+.q:nth-child(2){border-color:var(--pk)}.q:nth-child(3){border-color:var(--ink)}
+.q h3{font-size:14px;font-family:Inter;font-weight:600;color:var(--mute);margin-bottom:6px}
+.q p{margin:0;font-weight:500;font-size:17px}
+@media(max-width:760px){.qg{grid-template-columns:1fr}}
+</style>
+<section class="quick band" style="padding-block:36px" aria-label="Quick read"><div class="wrap qg">
+  <div class="q"><h3>What I do</h3><p>Power BI dashboards, sales and inventory analysis, demand and revenue forecasting.</p></div>
+  <div class="q"><h3>Where I've done it</h3><p>Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart, for 15+ brands.</p></div>
+  <div class="q"><h3>Experience</h3><p>Nearly 3 years in BI and analytics · MBA in IT and Business Analytics.</p></div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 40px #06222e1f}
+.viz{background:var(--deep);padding:18px;aspect-ratio:16/9}
+.viz svg{width:100%;height:100%;display:block}
+.cb{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cb h3{font-size:21px}
+.cb p{margin:0;color:var(--mute)}
+.cb ul{margin:0;padding-left:18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--ln)}
+.sm{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:960px){.cards{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <h2>What I build</h2>
+  <p class="lead">Three kinds of work I do every week. Each one answers a real business question.</p>
+  <div class="cards">
+    <article class="card">
+      <div class="viz"><svg viewBox="0 0 320 180" aria-hidden="true"><g stroke="#173c4a"><line x1="0" y1="45" x2="320" y2="45"/><line x1="0" y1="95" x2="320" y2="95"/><line x1="0" y1="145" x2="320" y2="145"/></g><path d="M0 150 C50 140 80 110 130 112 S210 70 250 60 S300 40 320 32 L320 180 L0 180Z" fill="#3fd6c833"/><path d="M0 150 C50 140 80 110 130 112 S210 70 250 60 S300 40 320 32" fill="none" stroke="#3fd6c8" stroke-width="4"/><path d="M0 90 H320" stroke="#ff2e7e" stroke-width="2" stroke-dasharray="6 6"/><rect x="8" y="8" width="98" height="26" rx="13" fill="#fff"/><text x="20" y="26" font-size="13" font-family="Inter" fill="#06222e" font-weight="600">GMV vs target</text></svg></div>
+      <div class="cb"><h3>Brand GMV and MTD dashboards</h3><p>Are our brands on track this month, and on which platform are they falling behind?</p>
+        <ul><li>GMV, revenue, orders, AOV and ROAS against targets</li><li>SKU, city, category and platform drill-downs</li><li>Weekly and monthly review packs for leadership</li></ul>
+        <div class="tags"><span>Power BI</span><span>DAX</span><span>Excel</span></div></div>
+    </article>
+    <article class="card">
+      <div class="viz"><svg viewBox="0 0 320 180" aria-hidden="true"><g font-family="Inter" font-size="12" fill="#bcd9e2"><text x="0" y="30">Pune</text><text x="0" y="70">Mumbai</text><text x="0" y="110">Delhi</text><text x="0" y="150">Bengaluru</text></g><rect x="80" y="18" width="220" height="16" rx="8" fill="#3fd6c8"/><rect x="80" y="58" width="170" height="16" rx="8" fill="#3fd6c8"/><rect x="80" y="98" width="100" height="16" rx="8" fill="#ffc43d"/><rect x="80" y="138" width="44" height="16" rx="8" fill="#ff2e7e"/><text x="134" y="151" font-family="Inter" font-size="12" fill="#ff8fb7" font-weight="600">stock-out risk</text></svg></div>
+      <div class="cb"><h3>Inventory planning and replenishment</h3><p>Which products will run out next, and what should we reorder?</p>
+        <ul><li>Stock-on-hand, DRR, sales velocity, days of inventory</li><li>Open purchase orders and out-of-stock risk</li><li>Sales, ads, returns and PO data reconciled in one view</li></ul>
+        <div class="tags"><span>SQL</span><span>Power Query</span><span>Forecasting</span></div></div>
+    </article>
+    <article class="card">
+      <div class="viz"><svg viewBox="0 0 320 180" aria-hidden="true"><g font-family="Inter" font-size="12" fill="#bcd9e2"><text x="0" y="28">Vertical A</text><text x="0" y="74">Vertical B</text><text x="0" y="120">Vertical C</text><text x="0" y="166">Vertical D</text></g><g><circle cx="110" cy="24" r="9" fill="#3fd6c8"/><circle cx="110" cy="70" r="9" fill="#ffc43d"/><circle cx="110" cy="116" r="9" fill="#ff2e7e"/><circle cx="110" cy="162" r="9" fill="#3fd6c8"/></g><g fill="none" stroke="#9fd9e6" stroke-width="2.5"><path d="M140 30 l25 -8 l25 4 l25 -10 l25 2 l25 -6"/><path d="M140 76 l25 2 l25 -6 l25 4 l25 -4 l25 0"/><path d="M140 112 l25 4 l25 6 l25 -2 l25 8 l25 4"/><path d="M140 168 l25 -6 l25 -2 l25 -8 l25 2 l25 -8"/></g></svg></div>
+      <div class="cb"><h3>Revenue forecasting and RAG reviews</h3><p>Where will revenue land this month, and which area needs action first?</p>
+        <ul><li>Target vs actual vs projected, by vertical and engagement type</li><li>Exception-first RAG views, MTD headlines, sparklines</li><li>Scoping DSO, CSAT and client churn tracking</li></ul>
+        <div class="tags"><span>KPI design</span><span>Zoho</span><span>Stakeholders</span></div></div>
+    </article>
+  </div>
+  <p class="sm">The pictures above are illustrations, not client data.</p>
+</div></section>
+
+<style>
+#demos{border-top:1px solid var(--ln)}
+.dnote{display:inline-flex;gap:8px;align-items:center;background:light-dark(#fff0f5,#3a1022);color:var(--pkd);border:1px solid var(--pk);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;margin:-12px 0 24px}
+.hint{font-size:13px;color:var(--mute);margin:12px 0 0}
+.pbi{--cv:light-dark(#eaeaea,#1b1a19);--vz:light-dark(#ffffff,#252423);--vt:light-dark(#252423,#f3f2f1);--vm:light-dark(#605e5c,#c8c6c4);--vl:light-dark(#e1dfdd,#3b3a39);--blue:#118dff;border-radius:14px;overflow:hidden;border:1px solid var(--vl);box-shadow:0 24px 60px #06222e26;font-family:"Segoe UI",Inter,system-ui,sans-serif;color:var(--vt);background:var(--cv)}
+.r-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#252423;color:#fff;padding:10px 16px}
+.r-logo{display:inline-flex;gap:2px;align-items:flex-end;height:20px}.r-logo i{width:5px;background:#f2c811;border-radius:1px}
+.r-bar b{font-size:15px;font-weight:600}
+.r-meta{font-size:13px;color:#c8c6c4}
+.r-bar button{margin-left:auto;min-height:36px;padding:0 14px;border-radius:4px;border:1px solid #605e5c;background:#323130;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+.r-body{display:grid;grid-template-columns:210px minmax(0,1fr)}
+.r-slc{background:var(--vz);border-right:1px solid var(--vl);padding:14px;display:flex;flex-direction:column;gap:14px;font-size:14px}
+.r-slc h4{margin:0;font-size:13px;font-weight:700;color:var(--vm)}
+.r-slc label,.r-grp{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px}
+.r-slc select{min-height:40px;font:inherit;font-size:16px;padding:0 8px;border-radius:4px;border:1px solid var(--vl);background:var(--vz);color:var(--vt)}
+.r-slc .r-ck{flex-direction:row;display:flex;align-items:center;gap:8px;font-weight:400;font-size:14px;min-height:32px;cursor:pointer}
+.r-ck input{width:18px;height:18px;accent-color:#118dff}
+.r-act{font-size:12.5px;color:var(--vm);margin:0;line-height:1.5}
+.r-slc.off{opacity:.45;pointer-events:none}
+.r-cv{padding:12px;min-height:560px}
+.r-pg[hidden]{display:none}
+.r-ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin:2px 2px 10px}
+.r-ph h3{font-family:"Segoe UI",Inter,sans-serif;font-size:18px;font-weight:700}
+.r-ph p{margin:0;font-size:13px;color:var(--vm)}
+.r-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
+.r-v{background:var(--vz);border-radius:6px;box-shadow:0 1px 3px #0000001f;padding:10px 12px;min-height:0}
+.r-v h5{margin:0 0 4px;font-size:13.5px;font-weight:600;color:var(--vt)}
+.r-v .sub{font-size:12px;color:var(--vm);margin:-2px 0 4px}
+.c{height:260px;width:100%}.c.t{height:320px}.c.s{height:210px}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.r-k{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.r-kc{background:var(--vz);border-radius:6px;box-shadow:0 1px 3px #0000001f;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.r-kc small{font-size:12.5px;color:var(--vm);font-weight:600}
+.r-kc b{font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.15;white-space:nowrap}
+.r-kc em{font-style:normal;font-size:12px;font-weight:600}
+.r-kc svg{width:100%;height:26px;margin-top:2px}
+.pos{color:#13a10e}.neg{color:#d13438}.neu{color:var(--vm)}
+.r-tabs{display:flex;overflow-x:auto;background:var(--vz);border-top:1px solid var(--vl)}
+.r-tabs button{flex:none;min-height:44px;padding:0 18px;border:0;border-top:3px solid transparent;background:none;color:var(--vm);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.r-tabs button[aria-selected=true]{color:var(--vt);border-top-color:#f2c811;background:var(--cv)}
+.pbi button:focus-visible,.pbi select:focus-visible,.pbi input:focus-visible{outline:2px solid #118dff;outline-offset:2px}
+.r-rng{display:flex;flex-wrap:wrap;gap:6px 22px}
+.r-rng label{display:flex;flex-direction:column;font-size:13px;font-weight:600}
+.r-rng input{width:170px;accent-color:#118dff;height:30px}
+.r-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--vl);border-radius:4px;overflow:hidden;background:var(--vz)}
+.r-seg button{min-height:36px;padding:0 12px;border:0;border-right:1px solid var(--vl);background:none;color:var(--vt);font:inherit;font-size:13px;cursor:pointer}
+.r-seg button:last-child{border-right:0}
+.r-seg button.on{background:#118dff;color:#fff}
+.r-t{width:100%;border-collapse:collapse;font-size:13px}
+.r-t th{background:light-dark(#f3f2f1,#323130);font-weight:600;text-align:left;padding:7px 8px;white-space:nowrap;position:sticky;top:0}
+.r-t td{padding:6px 8px;border-bottom:1px solid var(--vl);white-space:nowrap}
+.r-t .n{text-align:right;font-variant-numeric:tabular-nums}
+.r-tw{overflow:auto;max-height:340px}
+.r-st{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.r-st::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.R{color:#d13438}.A{color:#c98a00}.G{color:#13a10e}
+.r-pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:13px;color:var(--vm)}
+.r-pager button{min-height:36px;padding:0 12px;border-radius:4px;border:1px solid var(--vl);background:var(--vz);color:var(--vt);font:inherit;font-size:13px;cursor:pointer}
+.r-pager button:disabled{opacity:.4;cursor:default}
+.r-chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;min-height:36px;cursor:pointer}
+.r-chk input{width:18px;height:18px;accent-color:#118dff}
+.r-err{padding:40px;text-align:center;color:var(--vm)}
+@media(max-width:1000px){.s2,.s3{grid-column:span 6}.s4,.s5,.s7,.s8{grid-column:span 12}.s6{grid-column:span 12}.r-k{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.r-body{grid-template-columns:1fr}.r-slc{border-right:0;border-bottom:1px solid var(--vl);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.r-slc h4,.r-act{grid-column:1/-1}.r-k{grid-template-columns:repeat(2,minmax(0,1fr))}.s2,.s3{grid-column:span 12}.r-cv{padding:8px}}
+</style>
+<section class="band" id="demos"><div class="wrap">
+  <h2>Live Power BI-style report</h2>
+  <p class="lead">A 5-page brand performance report, built the way I build them in Power BI. Use the filters on the left, click any donut slice or bar to cross-filter, and switch pages at the bottom.</p>
+  <div class="dnote">Demo project with made-up sample data · not client data</div>
+
+  <div class="pbi" id="pbi">
+    <div class="r-bar"><span class="r-logo" aria-hidden="true"><i style="height:9px"></i><i style="height:14px"></i><i style="height:20px"></i></span><b>Quick-commerce brand performance</b><span class="r-meta" id="rmeta">Sample dataset · Sep–Nov 2026</span><button type="button" id="rclr">Clear all filters</button></div>
+    <div class="r-body">
+      <aside class="r-slc" id="rslc" aria-label="Filters">
+        <h4>Filters on all sales pages</h4>
+        <label>Month<select id="fM"><option value="-1">All months</option><option value="0">Sep 2026</option><option value="1">Oct 2026</option><option value="2" selected>Nov 2026</option></select></label>
+        <div class="r-grp">Platform<div id="fP"></div></div>
+        <label>City<select id="fC"></select></label>
+        <label>Category<select id="fK"></select></label>
+        <p class="r-act" id="ract"></p>
+      </aside>
+      <div class="r-cv">
+
+        <div class="r-pg" id="pg0">
+          <div class="r-ph"><div><h3>Overview</h3><p id="p0s"></p></div></div>
+          <div class="r-k" id="kpi0"></div>
+          <div class="r-g">
+            <div class="r-v s8"><h5>Daily GMV with 7-day average</h5><div class="c" id="c_daily"></div></div>
+            <div class="r-v s4"><h5>Target achieved</h5><div class="c" id="c_gauge"></div></div>
+            <div class="r-v s4"><h5>GMV by platform</h5><p class="sub">Click a slice to filter</p><div class="c s" id="c_plat"></div></div>
+            <div class="r-v s4"><h5>GMV by category</h5><p class="sub">Click a bar to filter</p><div class="c s" id="c_cat"></div></div>
+            <div class="r-v s4"><h5>GMV by city</h5><p class="sub">Click a bar to filter</p><div class="c s" id="c_city"></div></div>
+          </div>
+        </div>
+
+        <div class="r-pg" id="pg1" hidden>
+          <div class="r-ph"><div><h3>Platform and city</h3><p>Where sales come from, how they trend week by week, and what ads return.</p></div></div>
+          <div class="r-g">
+            <div class="r-v s7"><h5>GMV heatmap: platform × city</h5><p class="sub">Click a cell to filter that platform and city</p><div class="c" id="c_heat"></div></div>
+            <div class="r-v s5"><h5>Ad spend and ROAS by platform</h5><div class="c" id="c_roas"></div></div>
+            <div class="r-v s7"><h5>Weekly GMV by platform</h5><div class="c" id="c_week"></div></div>
+            <div class="r-v s5"><h5>Top 10 products by GMV</h5><div class="c" id="c_sku"></div></div>
+          </div>
+        </div>
+
+        <div class="r-pg" id="pg2" hidden>
+          <div class="r-ph"><div><h3>Inventory health</h3><p>Warehouse stock is national, so the filters don't apply here. Move the sliders to test scenarios.</p></div>
+            <div class="r-rng"><label>Supplier lead time: <span id="lv"></span><input type="range" id="il" min="3" max="21" value="7"></label><label>Safety stock: <span id="sv"></span><input type="range" id="is" min="0" max="14" value="5"></label></div></div>
+          <div class="r-k" id="kpi2"></div>
+          <div class="r-g">
+            <div class="r-v s8"><h5>Days of cover by product</h5><p class="sub">Pink line = lead time · amber line = lead time + safety stock</p><div class="c t" id="c_cover"></div></div>
+            <div class="r-v s4"><h5>Products by status</h5><div class="c t" id="c_stat"></div></div>
+            <div class="r-v s12"><h5>Replenishment table</h5><div class="r-tw"><table class="r-t"><thead><tr><th>Product</th><th>Category</th><th class="n">Stock on hand</th><th class="n">DRR</th><th class="n">Days of cover</th><th class="n">Open PO</th><th class="n">Reorder qty</th><th>Status</th></tr></thead><tbody id="itb"></tbody></table></div>
+              <p class="hint">DRR = average units sold per day over the last 30 days. Reorder qty covers lead time, safety stock and 14 more days of sales, minus stock and open POs.</p></div>
+          </div>
+        </div>
+
+        <div class="r-pg" id="pg3" hidden>
+          <div class="r-ph"><div><h3>Service BU revenue forecast</h3><p>Forecast cycle Nov 2026, actuals to day 20 · filters on the left don't apply</p></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><div class="r-seg" id="rT"></div><label class="r-chk"><input type="checkbox" id="rX" checked>Exceptions first</label></div></div>
+          <div class="r-k" id="kpi3"></div>
+          <div class="r-g">
+            <div class="r-v s7"><h5>Projected vs target by vertical</h5><p class="sub">Dark bar = actual to date · light bar = projected month-end · ◆ = target</p><div class="c" id="c_bul"></div></div>
+            <div class="r-v s5"><h5>6-month revenue trend</h5><p class="sub">* Nov is the run-rate projection</p><div class="c" id="c_trend"></div></div>
+            <div class="r-v s6"><h5>Days sales outstanding (DSO)</h5><p class="sub">Pink line = 45-day policy · red bars are above it</p><div class="c s" id="c_dso"></div></div>
+            <div class="r-v s6"><h5>Client satisfaction (CSAT, out of 5)</h5><div class="c s" id="c_csat"></div></div>
+          </div>
+        </div>
+
+        <div class="r-pg" id="pg4" hidden>
+          <div class="r-ph"><div><h3>Data view: fact_sales</h3><p id="dvs"></p></div></div>
+          <div class="r-v"><div class="r-tw" style="max-height:none"><table class="r-t"><thead><tr><th>order_date</th><th>platform</th><th>city</th><th>product_name</th><th>category</th><th class="n">units</th><th class="n">price</th><th class="n">gmv</th></tr></thead><tbody id="dvb"></tbody></table></div>
+            <div class="r-pager"><span id="dvp"></span><span><button type="button" id="dvprev">Previous</button> <button type="button" id="dvnext">Next</button></span></div></div>
+        </div>
+
+      </div>
+    </div>
+    <div class="r-tabs" role="tablist" id="rtabs">
+      <button role="tab" aria-selected="true" data-p="0">Overview</button><button role="tab" aria-selected="false" data-p="1">Platform &amp; city</button><button role="tab" aria-selected="false" data-p="2">Inventory</button><button role="tab" aria-selected="false" data-p="3">Service BU</button><button role="tab" aria-selected="false" data-p="4">Data</button>
+    </div>
+  </div>
+  <p class="hint">Hover any chart for exact values. The dataset is generated in the page: 3 platforms, 6 cities, 12 products in 4 categories, 91 days.</p>
+</div></section>
+<style>
+#projects{background:var(--sf);border-top:1px solid var(--ln)}
+.proj{border:1px solid var(--ln);border-radius:22px;background:var(--bg);padding:clamp(16px,3vw,32px);margin-bottom:28px}
+.ph2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-bottom:22px}
+.ph2 h3{font-size:clamp(22px,2.6vw,28px);margin:8px 0}
+.ph2 p{margin:0;color:var(--mute)}
+.kind{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--deep);color:var(--ice)}
+.kind.pbi{background:#f2c811;color:#06222e}
+.facts{display:grid;gap:10px;margin:0;font-size:15px}
+.facts div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}
+.facts dt{font-weight:700}.facts dd{margin:0;color:var(--mute)}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.qs button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:left}
+.qs button.on{background:var(--pk);border-color:var(--pk);color:#fff}
+.qx{font-weight:600;margin:0 0 12px;font-size:17px}
+.code{position:relative;background:#06222e;color:#dff1f7;border-radius:16px;margin-bottom:14px}
+.code pre{margin:0;padding:18px;overflow-x:auto;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:420px}
+.code .kw{color:#ff8fb7;font-weight:700}.code .st{color:#9ff0c9}.code .cm{color:#7fa3b0}.code .fn{color:#ffd76a}
+.cpy{position:absolute;top:10px;right:10px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #ffffff40;background:#0a2733;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.res{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:6px 10px;max-height:380px;overflow:auto}
+.res table{width:100%;border-collapse:collapse;font-size:14px}
+.res th,.res td{padding:8px;border-bottom:1px solid var(--ln);text-align:left;white-space:nowrap}
+.res th{font:600 13px ui-monospace,Menlo,monospace;color:var(--mute);position:sticky;top:0;background:var(--sf)}
+.res .n{text-align:right;font-variant-numeric:tabular-nums}
+.rl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute);margin:10px 2px 0}
+.model{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:18px 34px;align-items:center;margin-bottom:12px}
+.col{display:grid;gap:14px}
+.tb{border:2px solid var(--ln);border-radius:14px;background:var(--sf);padding:12px 14px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;position:relative;min-height:44px}
+.tb b{display:block;font-family:"Space Grotesk";font-size:16px}
+.tb small{color:var(--mute);font-size:13px}
+.tb.fact{border-color:#f2c811;background:light-dark(#fffbe6,#2a2508)}
+.tb.on{border-color:var(--pk);box-shadow:0 0 0 3px #ff2e7e33}
+.col.l .tb::after,.col.r .tb::after{content:"1 → ∗";position:absolute;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;color:var(--mute);white-space:nowrap}
+.col.l .tb::after{right:-34px}.col.r .tb::after{left:-34px}
+.tcols{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:22px}
+.tcols h4{margin:0 0 4px;font-family:"Space Grotesk";font-size:17px}
+.tcols p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.cl{display:flex;flex-wrap:wrap;gap:6px}
+.cl span{font:13px ui-monospace,Menlo,monospace;padding:4px 9px;border-radius:8px;background:var(--bg);border:1px solid var(--ln)}
+.cl span.k{border-color:#f2c811;font-weight:700}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:8px}
+.pg{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px}
+.pg i{font-style:normal;font-weight:700;color:var(--pkd);font-size:13px}
+.pg h4{margin:4px 0 6px;font-family:"Space Grotesk";font-size:17px}
+.pg p{margin:0;color:var(--mute);font-size:14px}
+.h5{font-family:"Space Grotesk";font-size:19px;margin:26px 0 12px}
+@media(max-width:860px){.ph2{grid-template-columns:1fr}.model{grid-template-columns:1fr;gap:12px}.col.l .tb::after,.col.r .tb::after{display:none}.col{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <h2>SQL and Power BI projects</h2>
+  <p class="lead">Two end-to-end projects on the same quick-commerce sample data: one in SQL, one as a Power BI report.</p>
+  <div class="dnote">Demo projects with made-up sample data · not client data</div>
+
+  <article class="proj">
+    <div class="ph2">
+      <div><span class="kind">SQL · MySQL 8</span><h3>Quick-commerce sales analysis in SQL</h3>
+        <p>A brand sells on Blinkit, Zepto and Swiggy Instamart. Leadership wants answers on growth, best sellers, stock-out risk and month-to-date pace, straight from the raw order tables.</p></div>
+      <dl class="facts">
+        <div><dt>Code</dt><dd><a href="https://github.com/aniketvpatil1144/quick-commerce-sales-analysis/tree/main/sql">SQL files on GitHub</a></dd></div>
+        <div><dt>Tables</dt><dd>orders, products, inventory, purchase_orders, monthly_targets</dd></div>
+        <div><dt>Skills</dt><dd>CTEs, joins, window functions (LAG, ROW_NUMBER, running SUM), CASE logic</dd></div>
+        <div><dt>Output</dt><dd>Query results that feed the Power BI report below</dd></div>
+      </dl>
+    </div>
+    <div class="qs" id="qs"></div>
+    <p class="qx" id="qx"></p>
+    <div class="code"><button class="cpy" type="button" data-copy="qsql">Copy SQL</button><pre id="qsql"></pre></div>
+    <div class="res"><table><thead id="qh"></thead><tbody id="qb"></tbody></table></div>
+    <div class="rl"><span id="qn"></span><span>Result computed from the demo's sample data</span></div>
+  </article>
+
+  <article class="proj">
+    <div class="ph2">
+      <div><span class="kind pbi">Power BI · DAX · Power Query</span><h3>Brand performance report in Power BI</h3>
+        <p>A 5-page report for weekly and monthly business reviews: sales vs target, platform and city analysis, inventory health, Service BU forecasting and a data view. The live version is in the report above.</p></div>
+      <dl class="facts">
+        <div><dt>Files</dt><dd><a href="https://github.com/aniketvpatil1144/quick-commerce-sales-analysis">Data, DAX and theme on GitHub</a></dd></div>
+        <div><dt>Model</dt><dd>Star schema: 4 fact tables, 4 dimension tables</dd></div>
+        <div><dt>Skills</dt><dd>Data modeling, DAX time intelligence, Power Query cleaning, drill-through, bookmarks</dd></div>
+        <div><dt>Users</dt><dd>Leadership, category, marketing and inventory teams</dd></div>
+      </dl>
+    </div>
+    <h4 class="h5" style="margin-top:0">Data model: click a table</h4>
+    <div class="model">
+      <div class="col l"><button class="tb" type="button" data-tb="dim_date"><b>dim_date</b><small>Calendar</small></button><button class="tb" type="button" data-tb="dim_product"><b>dim_product</b><small>SKUs and prices</small></button></div>
+      <div class="col"><button class="tb fact on" type="button" data-tb="fact_sales"><b>fact_sales</b><small>One row per order line</small></button><button class="tb fact" type="button" data-tb="fact_inventory"><b>fact_inventory</b><small>Daily stock snapshot</small></button><button class="tb fact" type="button" data-tb="fact_targets"><b>fact_targets</b><small>Monthly GMV targets</small></button><button class="tb fact" type="button" data-tb="fact_ads"><b>fact_ads</b><small>Daily ad spend</small></button></div>
+      <div class="col r"><button class="tb" type="button" data-tb="dim_city"><b>dim_city</b><small>City and region</small></button><button class="tb" type="button" data-tb="dim_platform"><b>dim_platform</b><small>Sales app</small></button></div>
+    </div>
+    <div class="tcols" id="tcols"></div>
+    <h4 class="h5">Key DAX measures</h4>
+    <div class="qs" id="ds"></div>
+    <p class="qx" id="dx"></p>
+    <div class="code"><button class="cpy" type="button" data-copy="dsql">Copy DAX</button><pre id="dsql"></pre></div>
+    <h4 class="h5">Report pages</h4>
+    <div class="pages">
+      <a class="pg" href="#demos" style="text-decoration:none"><i>Page 1</i><h4>Overview</h4><p>KPI cards with sparklines, daily GMV with 7-day average, target gauge, and platform, category and city breakdowns that cross-filter.</p></a>
+      <a class="pg" href="#demos" style="text-decoration:none"><i>Page 2</i><h4>Platform and city</h4><p>Platform × city heatmap, weekly stacked GMV, top 10 products, and ad spend vs ROAS.</p></a>
+      <a class="pg" href="#demos" style="text-decoration:none"><i>Page 3</i><h4>Inventory health</h4><p>What-if sliders for lead time and safety stock, days-of-cover chart with RAG colours, and a reorder table.</p></a>
+      <a class="pg" href="#demos" style="text-decoration:none"><i>Page 4</i><h4>Service BU</h4><p>Actual vs projected vs target by vertical, a 6-month trend, DSO against a 45-day policy, and CSAT.</p></a>
+      <a class="pg" href="#demos" style="text-decoration:none"><i>Page 5</i><h4>Data view</h4><p>The fact_sales table itself, filtered by the slicers, with paging.</p></a>
+    </div>
+    <p class="hint">All five pages are live in the report above. Click a page card to jump to it.</p>
+  </article>
+</div></section>
+
+<style>
+#path{background:var(--sf);border-block:1px solid var(--ln)}
+.road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.road::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--tl),var(--pk))}
+.road li{position:relative;padding:40px 18px 0 0}
+.road li::before{content:"";position:absolute;top:0;left:0;width:26px;height:26px;border-radius:50%;background:var(--sf);border:5px solid var(--tl)}
+.road li:last-child::before{border-color:var(--pk);background:var(--pk)}
+.yr{font-weight:600;color:var(--tl);font-size:14px}
+.road li:last-child .yr{color:var(--pkd)}
+.road h3{font-size:19px;margin:4px 0}
+.road p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.road{grid-template-columns:1fr;gap:26px}.road::before{left:11px;right:auto;top:10px;bottom:10px;width:4px;height:auto;background:linear-gradient(var(--tl),var(--pk))}.road li{padding:0 0 0 44px}}
+</style>
+<section class="band" id="path"><div class="wrap">
+  <h2>Career path</h2>
+  <p class="lead">From intern to senior analyst in four years.</p>
+  <ol class="road">
+    <li><div class="yr">Jun 2022</div><h3>Project Intern</h3><p>Rubicon Solutions · 50-day software evaluation project</p></li>
+    <li><div class="yr">Dec 2023</div><h3>Data Analyst</h3><p>Rubicon Solutions · education and finance analytics</p></li>
+    <li><div class="yr">Aug 2025</div><h3>Data Analyst</h3><p>Amplicomm Solutions · e-commerce and quick-commerce</p></li>
+    <li><div class="yr">May 2026</div><h3>Senior Data Analyst</h3><p>Amplicomm Solutions · leads BI for 15+ brands</p></li>
+  </ol>
+</div></section>
+
+<style>
+.jobs{display:grid;gap:18px}
+details.job{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:0 22px}
+details.job summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:20px 0;min-height:44px}
+details.job summary::-webkit-details-marker{display:none}
+details.job summary:focus-visible{outline:3px solid var(--pk);outline-offset:4px;border-radius:8px}
+.jt h3{font-size:20px}
+.jt span{color:var(--mute);font-size:15px}
+.chev{width:36px;height:36px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;transition:transform .2s}
+details[open] .chev{transform:rotate(45deg);background:var(--pk);color:#fff}
+.job ul{margin:0 0 22px;padding-left:20px}
+.job li{margin-bottom:6px}
+</style>
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience in detail</h2>
+  <p class="lead">Tap a role to see what I did there.</p>
+  <div class="jobs">
+    <details class="job" open><summary><div class="jt"><h3>Amplicomm Solutions Pvt. Ltd.</h3><span>Senior Data Analyst (May 2026 – now) · Data Analyst (Aug 2025 – Apr 2026)</span></div><span class="chev">+</span></summary>
+      <ul>
+        <li>Lead BI and analytics reporting for 15+ brands on Amazon, Flipkart, Myntra, Blinkit, Zepto and Swiggy Instamart.</li>
+        <li>Analyse SKU, city, category and platform sales to find demand trends, stock gaps, pricing opportunities and weak products.</li>
+        <li>Build inventory and replenishment reports covering stock-on-hand, DRR, days of inventory and out-of-stock risk.</li>
+        <li>Automated recurring dashboards with Power Query, DAX, SQL and Excel, cutting manual reporting effort by 40%.</li>
+        <li>Support the Service BU's monthly revenue forecast and turn senior-management feedback into dashboard requirements.</li>
+      </ul></details>
+    <details class="job"><summary><div class="jt"><h3>Rubicon Solutions Pvt. Ltd.</h3><span>Data Analyst · Dec 2023 – May 2025</span></div><span class="chev">+</span></summary>
+      <ul>
+        <li>Analysed education and finance datasets to find trends, performance gaps and growth opportunities.</li>
+        <li>Built interactive Power BI dashboards for KPI monitoring and management decisions.</li>
+        <li>Cleaned, modelled and validated data with SQL, Excel and Power Query.</li>
+        <li>Gathered stakeholder requirements and turned them into dashboards and reports.</li>
+      </ul></details>
+    <details class="job"><summary><div class="jt"><h3>Rubicon Solutions Pvt. Ltd.</h3><span>Project Intern · Jun – Jul 2022</span></div><span class="chev">+</span></summary>
+      <ul><li>Evaluated Society Guide software over a 50-day project and documented its impact on Vikas Seva Society's processes.</li></ul></details>
+  </div>
+</div></section>
+
+<style>
+#skills{background:var(--sf);border-block:1px solid var(--ln)}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.sk{border-radius:18px;padding:22px;background:var(--bg);border:1px solid var(--ln)}
+.sk.hl{background:var(--deep);color:var(--ice);border-color:var(--deep)}
+.sk h3{font-size:18px;margin-bottom:14px}
+.sk .tags{padding:0}
+.sk.hl .tags span{background:#ffffff14;border-color:#ffffff2a}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:20px}
+.ed{padding:20px;border-radius:18px;border:1px solid var(--ln);background:var(--bg)}
+.ed b{display:block;font-family:"Space Grotesk";font-size:18px;margin-bottom:4px}
+.ed span{color:var(--mute);font-size:15px}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <h2>Skills and tools</h2>
+  <p class="lead">The tools I use daily are on the dark card.</p>
+  <div class="sg">
+    <div class="sk hl"><h3>Daily tools</h3><div class="tags"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>SQL</span><span>Advanced Excel</span><span>Claude AI</span></div></div>
+    <div class="sk"><h3>Programming and BI</h3><div class="tags"><span>Python</span><span>Pandas</span><span>NumPy</span><span>MySQL</span><span>Tableau</span><span>Data modeling</span></div></div>
+    <div class="sk"><h3>Analysis</h3><div class="tags"><span>Sales</span><span>Inventory</span><span>Demand forecasting</span><span>Revenue forecasting</span><span>Segmentation</span><span>RAG reporting</span></div></div>
+    <div class="sk"><h3>Business KPIs</h3><div class="tags"><span>GMV</span><span>ROAS</span><span>AOV</span><span>DRR</span><span>Days of inventory</span><span>DSO</span><span>CSAT</span><span>Churn</span></div></div>
+    <div class="sk"><h3>Data management</h3><div class="tags"><span>ETL</span><span>Cleaning</span><span>Validation</span><span>Reconciliation</span><span>Report automation</span></div></div>
+    <div class="sk"><h3>Working with people</h3><div class="tags"><span>Stakeholder management</span><span>Requirement gathering</span><span>WBR / MBR</span><span>Leadership reporting</span><span>Zoho</span></div></div>
+  </div>
+  <h2 style="margin-top:64px">Education</h2>
+  <div class="edu">
+    <div class="ed"><b>MBA, IT and Business Analytics</b><span>Shivaji University, Kolhapur · 2021–2023 · Grade A</span></div>
+    <div class="ed"><b>PG Diploma in Advanced Computing</b><span>C-DAC · Mar–Sep 2022 · Grade A</span></div>
+    <div class="ed"><b>B.Tech, Mechanical Engineering</b><span>Dnyanshree Institute of Engineering &amp; Technology, Satara · 2018–2021 · CGPA 8.26</span></div>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--deep);color:var(--ice);position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 300px at 90% 10%,#ff2e7e30,transparent 70%)}
+footer .wrap{position:relative}
+footer p{color:#bcd9e2;max-width:58ch;font-size:18px;margin:14px 0 28px}
+.ct{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mail{font-weight:600;font-size:17px}
+#msg{min-height:1.5em;margin-top:12px;color:#3fd6c8;font-size:15px}
+.fine{margin-top:48px;padding-top:20px;border-top:1px solid #ffffff22;font-size:14px;color:#9dbcc7;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<footer class="band" id="contact"><div class="wrap">
+  <h2>Let's work together</h2>
+  <p>Looking for a data analyst who knows marketplaces and can get dashboards live quickly? I'd love to hear from you.</p>
+  <div class="ct">
+    <a class="btn p" href="https://www.linkedin.com/in/aniket-v-patil">Message me on LinkedIn</a>
+    <a class="btn" href="https://github.com/aniketvpatil1144">GitHub</a>
+    <button class="btn" id="cp" type="button">Copy my email</button>
+    <span class="mail">aniketvpatil1144@gmail.com</span>
+  </div>
+  <div id="msg" aria-live="polite"></div>
+  <div class="fine"><span>Pune, Maharashtra, India · English, Hindi, Marathi</span><span>© 2026 Aniket Patil</span></div>
+</div></footer>
+
+<script>
+{
+  const b=document.getElementById('cp'),m=document.getElementById('msg');
+  b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('aniketvpatil1144@gmail.com');m.textContent='Email copied. Paste it into your mail app.'}
+    catch(e){m.textContent='Copy is blocked here. The address is shown next to the button.'}
+  });
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const fL=v=>'₹'+(v/1e5).toLocaleString('en-IN',{maximumFractionDigits:1})+' L';
+  const fN=v=>Math.round(v).toLocaleString('en-IN');
+  const pct=v=>(v*100).toFixed(1)+'%';
+  const PAL=['#118dff','#12239e','#e66c37','#6b007b','#e044a7','#744ec2','#d9b300','#197278'];
+
+  /* ================= sample dataset ================= */
+  const P=['Blinkit','Zepto','Swiggy Instamart'],PW=[1.25,1,.85];
+  const C=['Mumbai','Delhi','Bengaluru','Pune','Hyderabad','Chennai'],CW=[1.3,1.2,1.1,.8,.7,.6];
+  const MN=['Sep 2026','Oct 2026','Nov 2026'],MS=[0,30,61],ME=[30,61,91],ND=91;
+  const SK=[['Cold brew coffee 250ml','Beverages',149,1.4],['Coconut water 1L','Beverages',119,1.2],['Green tea, 100 bags','Beverages',399,.6],
+    ['Protein bar, pack of 6','Snacks',299,1],['Trail mix 200g','Snacks',199,.9],['Dark chocolate 100g','Snacks',129,1.3],['Roasted makhana 100g','Snacks',159,1],
+    ['Rolled oats 1kg','Breakfast',229,.9],['Masala oats 500g','Breakfast',179,.8],['Muesli 750g','Breakfast',349,.55],
+    ['Peanut butter 1kg','Spreads',449,.7],['Organic honey 500g','Spreads',349,.6]];
+  const CAT=[...new Set(SK.map(s=>s[1]))];
+  const NS=SK.length,NP=3,NC=6;
+  const ix=(d,p,c,s)=>((d*NP+p)*NC+c)*NS+s;
+  const U=new Uint16Array(ND*NP*NC*NS);
+  const AFF=P.map(()=>SK.map(()=>.7+rnd()*.6));
+  const DT=d=>new Date(2026,8,1+d);
+  const dLab=d=>{const t=DT(d);return t.getDate()+' '+t.toLocaleString('en-US',{month:'short'})};
+  const dISO=d=>{const t=DT(d);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+  for(let d=0;d<ND;d++){const wd=DT(d).getDay(),wk=(wd===0||wd===6)?1.25:1,fest=Math.abs(d-68)<=3?1.45:1,sea=1+d/160;
+    for(let p=0;p<NP;p++)for(let c=0;c<NC;c++)for(let s=0;s<NS;s++)U[ix(d,p,c,s)]=Math.round(5.2*SK[s][3]*PW[p]*CW[c]*AFF[p][s]*sea*wk*fest*(.7+.6*rnd()))}
+  const GDP=[];for(let d=0;d<ND;d++){GDP[d]=[0,0,0];for(let p=0;p<NP;p++)for(let c=0;c<NC;c++)for(let s=0;s<NS;s++)GDP[d][p]+=U[ix(d,p,c,s)]*SK[s][2]}
+  const ADR=P.map((_,p)=>[.17,.21,.25][p]);
+  const ADS=GDP.map(r=>r.map((g,p)=>g*ADR[p]*(.8+.4*rnd())));
+  const TG=MN.map((_,m)=>P.map((_,p)=>{let g=0;for(let d=MS[m];d<ME[m];d++)g+=GDP[d][p];return g*(.93+.15*rnd())}));
+  const UPO=1.45;
+  $('rmeta').textContent='Sample dataset · Sep–Nov 2026 · '+fN(U.length)+' rows';
+
+  /* ================= filters ================= */
+  const F={m:2,p:[1,1,1],c:-1,k:''};
+  const ok=(p,c,s)=>F.p[p]&&(F.c<0||c===F.c)&&(!F.k||SK[s][1]===F.k);
+  $('fP').innerHTML=P.map((n,i)=>`<label class="r-ck"><input type="checkbox" data-p="${i}" checked>${n}</label>`).join('');
+  $('fC').innerHTML='<option value="-1">All cities</option>'+C.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+  $('fK').innerHTML='<option value="">All categories</option>'+CAT.map(n=>`<option>${n}</option>`).join('');
+  function sync(){$('fM').value=F.m;$('fC').value=F.c;$('fK').value=F.k;$('fP').querySelectorAll('input').forEach(i=>i.checked=!!F.p[+i.dataset.p]);
+    const a=[];if(F.m>=0)a.push(MN[F.m]);else a.push('All months');if(F.p.some(x=>!x))a.push(P.filter((_,i)=>F.p[i]).join(', ')||'No platform');if(F.c>=0)a.push(C[F.c]);if(F.k)a.push(F.k);
+    $('ract').textContent='Showing: '+a.join(' · ')}
+  $('fM').addEventListener('change',e=>{F.m=+e.target.value;upd()});
+  $('fC').addEventListener('change',e=>{F.c=+e.target.value;upd()});
+  $('fK').addEventListener('change',e=>{F.k=e.target.value;upd()});
+  $('fP').addEventListener('change',e=>{const i=e.target.closest('input');if(!i)return;F.p[+i.dataset.p]=i.checked?1:0;upd()});
+  $('rclr').addEventListener('click',()=>{F.m=2;F.p=[1,1,1];F.c=-1;F.k='';upd()});
+
+  /* ================= aggregation ================= */
+  function agg(m){
+    const d0=m<0?0:MS[m],d1=m<0?ND:ME[m],n=d1-d0;
+    const r={g:0,u:0,ads:0,tg:0,dg:Array(n).fill(0),du:Array(n).fill(0),dad:Array(n).fill(0),lab:[],plat:[0,0,0],pads:[0,0,0],city:Array(NC).fill(0),cat:CAT.map(()=>0),sku:Array(NS).fill(0),mat:P.map(()=>Array(NC).fill(0)),wk:[],wl:[]};
+    let gAllP=[0,0,0];
+    for(let d=d0;d<d1;d++){const i=d-d0;r.lab.push(dLab(d));const w=Math.floor(i/7);if(!r.wk[w]){r.wk[w]=[0,0,0];const e=Math.min(d+6,d1-1);r.wl[w]=DT(d).getDate()+'–'+dLab(e)}
+      for(let p=0;p<NP;p++){let gf=0;
+        for(let c=0;c<NC;c++)for(let s=0;s<NS;s++){const u=U[ix(d,p,c,s)];if(!u)continue;const g=u*SK[s][2];gAllP[p]+=g;
+          if(!ok(p,c,s))continue;gf+=g;r.u+=u;r.du[i]+=u;r.dg[i]+=g;r.city[c]+=g;r.cat[CAT.indexOf(SK[s][1])]+=g;r.sku[s]+=g;r.mat[p][c]+=g;r.wk[w][p]+=g}
+        r.plat[p]+=gf;r.g+=gf;const a=GDP[d][p]?ADS[d][p]*gf/GDP[d][p]:0;r.ads+=a;r.dad[i]+=a;r.pads[p]+=a}}
+    for(let p=0;p<NP;p++){if(!F.p[p])continue;let t=0;for(let mm=0;mm<3;mm++)if(m<0||mm===m)t+=TG[mm][p];r.tg+=gAllP[p]?t*r.plat[p]/gAllP[p]:0}
+    r.o=r.u/UPO;return r}
+
+  /* ================= charts ================= */
+  const hasE=typeof echarts!=='undefined';
+  const dark=()=>{const t=document.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)};
+  const CH={};
+  const K=()=>dark()?{t:'#f3f2f1',m:'#c8c6c4',l:'#3b3a39',bg:'#323130'}:{t:'#252423',m:'#605e5c',l:'#e1dfdd',bg:'#ffffff'};
+  const ax=k=>({axisLabel:{color:k.m,fontSize:11},axisLine:{lineStyle:{color:k.l}},axisTick:{show:false},splitLine:{lineStyle:{color:k.l}}});
+  const tip=k=>({backgroundColor:k.bg,borderColor:k.l,textStyle:{color:k.t,fontSize:12},confine:true});
+  const yL={axisLabel:{formatter:v=>(v/1e5).toFixed(v>=1e6?0:1)+'L'}};
+  function chart(id,opt,click){if(!hasE)return;const el=$(id);if(!el)return;let c=CH[id];if(!c){c=CH[id]=echarts.init(el,null,{renderer:'svg'});if(click)c.on('click',click)}
+    const k=K();c.setOption(Object.assign({color:PAL,animationDuration:350,textStyle:{fontFamily:'Segoe UI, Inter, sans-serif',color:k.t},tooltip:Object.assign({trigger:'axis'},tip(k))},opt),true)}
+  const narrow=()=>$('pbi').clientWidth<640;
+  const merge=(a,b)=>{const o=Object.assign({},a);for(const k in b){const v=b[k];o[k]=(v&&typeof v==='object'&&!Array.isArray(v)&&o[k]&&typeof o[k]==='object')?Object.assign({},o[k],v):v}return o};
+
+  /* ---------- KPI card ---------- */
+  function spark(v,col){if(!v.length)return '';const mx=Math.max(...v),mn=Math.min(...v),W=200,H=26;const pts=v.map((x,i)=>(i/(v.length-1||1)*W).toFixed(1)+','+(H-2-((x-mn)/(mx-mn||1))*(H-4)).toFixed(1)).join(' ');return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
+  const dlt=(a,b,inv)=>{if(b==null||!isFinite(b)||!b)return '<em class="neu">no prior month</em>';const c=(a-b)/b,good=inv?c<=0:c>=0;return `<em class="${good?'pos':'neg'}">${c>=0?'▲':'▼'} ${pct(Math.abs(c))} vs prior month</em>`};
+  const kc=(l,v,d,sp,col)=>`<div class="r-kc"><small>${l}</small><b>${v}</b>${d}${sp?spark(sp,col):''}</div>`;
+
+  /* ---------- page 0 ---------- */
+  function page0(a,pv){
+    const aov=a.o?a.g/a.o:0,ro=a.ads?a.g/a.ads:0;
+    $('p0s').textContent=(F.m<0?'Sep–Nov 2026':MN[F.m])+' · '+fN(a.u)+' units across '+P.filter((_,i)=>F.p[i]).length+' platform(s)';
+    $('kpi0').innerHTML=kc('GMV',fL(a.g),dlt(a.g,pv&&pv.g),a.dg,'#118dff')+kc('Orders',fN(a.o),dlt(a.o,pv&&pv.o),a.du,'#12239e')+kc('Avg order value','₹'+fN(aov),dlt(aov,pv&&pv.g/pv.o),a.dg.map((g,i)=>a.du[i]?g/(a.du[i]/UPO):0),'#e66c37')
+      +kc('Units sold',fN(a.u),dlt(a.u,pv&&pv.u),a.du,'#6b007b')+kc('ROAS',ro.toFixed(2)+'×',dlt(ro,pv&&pv.g/pv.ads),a.dg.map((g,i)=>a.dad[i]?g/a.dad[i]:0),'#e044a7');
+    const k=K(),ma=a.dg.map((_,i)=>{const s=a.dg.slice(Math.max(0,i-6),i+1);return s.reduce((x,y)=>x+y,0)/s.length});
+    chart('c_daily',{grid:{left:8,right:10,top:30,bottom:4,containLabel:true},legend:{top:0,textStyle:{color:k.m}},tooltip:Object.assign({trigger:'axis',valueFormatter:fL},tip(k)),
+      xAxis:merge(ax(k),{type:'category',data:a.lab,axisLabel:{hideOverlap:true}}),yAxis:merge(ax(k),Object.assign({type:'value'},yL)),
+      series:[{name:'Daily GMV',type:'bar',data:a.dg,itemStyle:{color:'#118dff',borderRadius:[2,2,0,0]}},{name:'7-day average',type:'line',data:ma.map(v=>Math.round(v)),smooth:true,symbol:'none',lineStyle:{width:3,color:'#e66c37'}}]});
+    const ach=a.tg?a.g/a.tg:0;
+    chart('c_gauge',{tooltip:{show:false},series:[{type:'gauge',startAngle:200,endAngle:-20,min:0,max:120,radius:'92%',center:['50%','58%'],progress:{show:true,width:18,itemStyle:{color:ach>=1?'#13a10e':ach>=.9?'#d9b300':'#d13438'}},axisLine:{lineStyle:{width:18,color:[[1,k.l]]}},
+      axisTick:{show:false},splitLine:{length:8,lineStyle:{color:k.m}},axisLabel:{color:k.m,distance:22,fontSize:11,formatter:v=>v%20?'':v+'%'},pointer:{show:false},anchor:{show:false},
+      title:{show:true,offsetCenter:[0,'38%'],color:k.m,fontSize:12},detail:{offsetCenter:[0,'0%'],fontSize:30,fontWeight:700,color:k.t,formatter:v=>v.toFixed(1)+'%'},data:[{value:+(ach*100).toFixed(1),name:'of '+fL(a.tg)+' target'}]}]});
+    chart('c_plat',{tooltip:Object.assign({trigger:'item',formatter:p=>`${esc(p.name)}<br><b>${fL(p.value)}</b> (${p.percent}%)`},tip(k)),legend:{bottom:0,textStyle:{color:k.m},itemWidth:12},
+      series:[{type:'pie',radius:['48%','74%'],center:['50%','44%'],data:P.map((n,i)=>({name:n,value:Math.round(a.plat[i]),itemStyle:{opacity:F.p[i]?1:.25}})),label:{show:true,position:'inside',color:'#fff',fontWeight:600,fontSize:11,formatter:p=>p.percent>=6?Math.round(p.percent)+'%':''},itemStyle:{borderColor:k.bg,borderWidth:2}}]},
+      e=>{const i=P.indexOf(e.name);const only=F.p.filter(x=>x).length===1&&F.p[i];F.p=only?[1,1,1]:P.map((_,j)=>j===i?1:0);upd()});
+    const cats=CAT.map((n,i)=>[n,a.cat[i]]).sort((x,y)=>y[1]-x[1]);
+    chart('c_cat',{grid:{left:14,right:30,top:4,bottom:4,containLabel:true},tooltip:Object.assign({trigger:'axis',valueFormatter:fL},tip(k)),xAxis:merge(ax(k),Object.assign({type:'value'},yL)),yAxis:merge(ax(k),{type:'category',inverse:true,data:cats.map(x=>x[0]),axisLabel:{color:k.t}}),
+      series:[{type:'bar',data:cats.map(x=>({value:Math.round(x[1]),itemStyle:{color:F.k&&F.k!==x[0]?k.l:'#12239e',borderRadius:[0,3,3,0]}})),label:{show:true,position:'right',color:k.m,fontSize:11,formatter:p=>(p.value/1e5).toFixed(1)+'L'}}]},
+      e=>{F.k=F.k===e.name?'':e.name;upd()});
+    const ct=C.map((n,i)=>[n,a.city[i],i]).sort((x,y)=>y[1]-x[1]);
+    chart('c_city',{grid:{left:14,right:30,top:4,bottom:4,containLabel:true},tooltip:Object.assign({trigger:'axis',valueFormatter:fL},tip(k)),xAxis:merge(ax(k),Object.assign({type:'value'},yL)),yAxis:merge(ax(k),{type:'category',inverse:true,data:ct.map(x=>x[0]),axisLabel:{color:k.t}}),
+      series:[{type:'bar',data:ct.map(x=>({value:Math.round(x[1]),itemStyle:{color:F.c>=0&&F.c!==x[2]?k.l:'#e66c37',borderRadius:[0,3,3,0]}})),label:{show:true,position:'right',color:k.m,fontSize:11,formatter:p=>(p.value/1e5).toFixed(1)+'L'}}]},
+      e=>{const i=C.indexOf(e.name);F.c=F.c===i?-1:i;upd()});
+  }
+
+  /* ---------- page 1 ---------- */
+  function page1(a){
+    const k=K(),hd=[];let mx=0;P.forEach((_,p)=>C.forEach((_,c)=>{const v=Math.round(a.mat[p][c]);mx=Math.max(mx,v);hd.push([c,p,v])}));
+    chart('c_heat',{grid:{left:14,right:10,top:4,bottom:40,containLabel:true},tooltip:Object.assign({trigger:'item',formatter:p=>`${esc(P[p.value[1]])} · ${esc(C[p.value[0]])}<br><b>${fL(p.value[2])}</b>`},tip(k)),
+      xAxis:{type:'category',data:C,axisLabel:{color:k.t,fontSize:11,interval:0,rotate:narrow()?35:0},axisLine:{show:false},axisTick:{show:false},splitArea:{show:false}},
+      yAxis:{type:'category',data:P,axisLabel:{color:k.t,fontSize:11},axisLine:{show:false},axisTick:{show:false}},
+      visualMap:{min:0,max:mx||1,calculable:false,orient:'horizontal',left:'center',bottom:0,itemHeight:120,itemWidth:10,text:['High','Low'],textStyle:{color:k.m,fontSize:11},inRange:{color:dark()?['#1d2b3a','#118dff']:['#e6f2ff','#12239e']}},
+      series:[{type:'heatmap',data:hd,label:{show:true,color:'#fff',fontSize:11,textBorderColor:'#0006',textBorderWidth:2,formatter:p=>(p.value[2]/1e5).toFixed(1)+'L'},itemStyle:{borderColor:k.bg,borderWidth:2},emphasis:{itemStyle:{borderColor:'#f2c811',borderWidth:2}}}]},
+      e=>{const [c,p]=e.value;F.p=P.map((_,j)=>j===p?1:0);F.c=c;upd()});
+    const ro=P.map((_,p)=>a.pads[p]?a.plat[p]/a.pads[p]:0);
+    chart('c_roas',{grid:{left:14,right:4,top:34,bottom:4,containLabel:true},legend:{top:0,textStyle:{color:k.m}},tooltip:Object.assign({trigger:'axis'},tip(k)),
+      xAxis:merge(ax(k),{type:'category',data:P,axisLabel:{color:k.t,interval:0}}),
+      yAxis:[merge(ax(k),Object.assign({type:'value',name:'Ad spend',nameTextStyle:{color:k.m}},yL)),merge(ax(k),{type:'value',name:'ROAS',nameTextStyle:{color:k.m},splitLine:{show:false},axisLabel:{formatter:'{value}×'}})],
+      series:[{name:'Ad spend',type:'bar',data:a.pads.map(Math.round),barWidth:'40%',itemStyle:{color:'#744ec2',borderRadius:[3,3,0,0]},tooltip:{valueFormatter:fL}},{name:'ROAS',type:'line',yAxisIndex:1,data:ro.map(v=>+v.toFixed(2)),symbolSize:10,lineStyle:{width:3,color:'#e044a7'},itemStyle:{color:'#e044a7'},label:{show:true,color:k.t,formatter:'{c}×',position:'top'},tooltip:{valueFormatter:v=>v+'×'}}]});
+    chart('c_week',{grid:{left:8,right:8,top:30,bottom:4,containLabel:true},legend:{top:0,textStyle:{color:k.m}},tooltip:Object.assign({trigger:'axis',valueFormatter:fL},tip(k)),
+      xAxis:merge(ax(k),{type:'category',data:a.wl,axisLabel:{hideOverlap:true}}),yAxis:merge(ax(k),Object.assign({type:'value'},yL)),
+      series:P.map((n,p)=>({name:n,type:'bar',stack:'g',data:a.wk.map(w=>Math.round(w[p])),itemStyle:{color:PAL[p]},emphasis:{focus:'series'}}))});
+    const top=SK.map((s,i)=>[s[0],a.sku[i]]).sort((x,y)=>y[1]-x[1]).slice(0,10);
+    chart('c_sku',{grid:{left:14,right:36,top:4,bottom:4,containLabel:true},tooltip:Object.assign({trigger:'axis',valueFormatter:fL},tip(k)),xAxis:merge(ax(k),Object.assign({type:'value'},yL)),
+      yAxis:merge(ax(k),{type:'category',inverse:true,data:top.map(x=>x[0]),axisLabel:{color:k.t,width:narrow()?100:140,overflow:'truncate'}}),
+      series:[{type:'bar',data:top.map(x=>Math.round(x[1])),itemStyle:{color:'#118dff',borderRadius:[0,3,3,0]},label:{show:true,position:'right',color:k.m,fontSize:11,formatter:p=>(p.value/1e5).toFixed(1)+'L'}}]});
+  }
+
+  /* ---------- page 2: inventory ---------- */
+  const IV=SK.map((s,i)=>{let u=0;for(let d=61;d<ND;d++)for(let p=0;p<NP;p++)for(let c=0;c<NC;c++)u+=U[ix(d,p,c,i)];const drr=Math.round(u/30);return{n:s[0],cat:s[1],drr,soh:Math.round(drr*(2+rnd()*24)),po:rnd()<.45?Math.round(drr*(5+rnd()*10)):0}});
+  const I={l:7,s:5};
+  ['il','is'].forEach(id=>$(id).addEventListener('input',e=>{I[id==='il'?'l':'s']=+e.target.value;page2()}));
+  function page2(){
+    $('lv').textContent=I.l+' days';$('sv').textContent=I.s+' days';
+    const rows=IV.map(r=>{const cv=r.soh/r.drr,st=cv<I.l?'R':cv<I.l+I.s?'A':'G';return{...r,cv,st,rq:Math.max(0,Math.ceil(r.drr*(I.l+I.s+14)-r.soh-r.po))}}).sort((a,b)=>a.cv-b.cv);
+    const cnt=s=>rows.filter(r=>r.st===s).length,k=K(),col={R:'#d13438',A:'#d9b300',G:'#13a10e'},lab={R:'Stock-out risk',A:'Reorder soon',G:'Healthy'};
+    const tot=rows.reduce((s,r)=>s+r.soh,0),dr=rows.reduce((s,r)=>s+r.drr,0);
+    $('kpi2').innerHTML=kc('Stock-out risk',cnt('R')+' products','<em class="neg">run out before stock arrives</em>')+kc('Reorder soon',cnt('A')+' products','<em class="neu">inside safety stock</em>')+kc('Healthy',cnt('G')+' products','<em class="pos">covered</em>')
+      +kc('Network days of cover',(tot/dr).toFixed(1)+' days','<em class="neu">'+fN(tot)+' units on hand</em>')+kc('Units to reorder',fN(rows.reduce((s,r)=>s+r.rq,0)),'<em class="neu">at current settings</em>');
+    chart('c_cover',{grid:{left:14,right:40,top:6,bottom:4,containLabel:true},tooltip:Object.assign({trigger:'axis',valueFormatter:v=>v+' days'},tip(k)),xAxis:merge(ax(k),{type:'value',name:'days',nameTextStyle:{color:k.m}}),
+      yAxis:merge(ax(k),{type:'category',inverse:true,data:rows.map(r=>r.n),axisLabel:{color:k.t,width:narrow()?100:150,overflow:'truncate'}}),
+      series:[{type:'bar',data:rows.map(r=>({value:+r.cv.toFixed(1),itemStyle:{color:col[r.st],borderRadius:[0,3,3,0]}})),label:{show:true,position:'right',color:k.m,fontSize:11},
+        markLine:{symbol:'none',label:{show:false},data:[{xAxis:I.l,lineStyle:{color:'#e044a7',width:2,type:'solid'}},{xAxis:I.l+I.s,lineStyle:{color:'#d9b300',width:2,type:'dashed'}}]}}]});
+    chart('c_stat',{tooltip:Object.assign({trigger:'item'},tip(k)),legend:{bottom:0,textStyle:{color:k.m}},
+      series:[{type:'pie',radius:['50%','76%'],center:['50%','45%'],itemStyle:{borderColor:k.bg,borderWidth:2},label:{show:true,position:'inside',color:'#fff',fontWeight:700,formatter:p=>p.value||''},data:['R','A','G'].map(s=>({name:lab[s],value:cnt(s),itemStyle:{color:col[s]}}))}]});
+    $('itb').innerHTML=rows.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.cat)}</td><td class="n">${fN(r.soh)}</td><td class="n">${r.drr}</td><td class="n">${r.cv.toFixed(1)}</td><td class="n">${r.po?fN(r.po):'–'}</td><td class="n"><b>${r.rq?fN(r.rq):'–'}</b></td><td><span class="r-st ${r.st}">${lab[r.st]}</span></td></tr>`).join('');
+  }
+
+  /* ---------- page 3: service BU ---------- */
+  const V=['Performance marketing','Marketplace mgmt','Creative studio','Analytics services','Consulting'];
+  const ET=['Retainer','One-time','Project'];
+  const TM=['Jun','Jul','Aug','Sep','Oct','Nov'];
+  const SV=V.map(()=>{const sh=[.5+rnd()*.3,.1+rnd()*.15,.15+rnd()*.2],ss=sh.reduce((a,b)=>a+b),base=(25+rnd()*40)*1e5;
+    return{e:ET.map((_,e)=>TM.map((_,m)=>{const t=base*sh[e]/ss*(1+m*.03);return{t,a:t*(.82+rnd()*.3)}})),dso:Math.round(30+rnd()*30),csat:+(3.6+rnd()*1.3).toFixed(1)}});
+  const Rs={e:-1,x:true};
+  $('rT').innerHTML=['All types',...ET].map((n,i)=>`<button type="button" data-e="${i-1}" class="${i?'':'on'}">${n}</button>`).join('');
+  $('rT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Rs.e=+b.dataset.e;[...$('rT').children].forEach(x=>x.classList.toggle('on',x===b));page3()});
+  $('rX').addEventListener('change',e=>{Rs.x=e.target.checked;page3()});
+  function page3(){
+    const k=K(),cur=5,day=20,dim=30;
+    const sum=(v,m,f)=>SV[v].e.reduce((s,ea,e)=>s+(Rs.e<0||Rs.e===e?ea[m][f]:0),0);
+    let rows=V.map((n,v)=>{const t=sum(v,cur,'t'),full=sum(v,cur,'a'),a=full*day/dim,p=full;const r=p/t;return{n,t,a,p,r,st:r>=1?'G':r>=.9?'A':'R',dso:SV[v].dso,csat:SV[v].csat}});
+    if(Rs.x){const o={R:0,A:1,G:2};rows.sort((x,y)=>o[x.st]-o[y.st]||x.r-y.r)}
+    const T=rows.reduce((s,r)=>s+r.t,0),A=rows.reduce((s,r)=>s+r.a,0),Pj=rows.reduce((s,r)=>s+r.p,0),ach=Pj/T;
+    const ad=rows.reduce((s,r)=>s+r.dso,0)/rows.length,cs=rows.reduce((s,r)=>s+r.csat,0)/rows.length;
+    $('kpi3').innerHTML=kc('Monthly target',fL(T),'<em class="neu">Nov 2026</em>')+kc('Actual to date',fL(A),'<em class="neu">to day 20 of 30</em>')+kc('Projected month-end',fL(Pj),'<em class="neu">run-rate projection</em>')
+      +kc('Projected achievement',`<span class="${ach>=1?'G':ach>=.9?'A':'R'}">${pct(ach)}</span>`,`<em class="${ach>=1?'pos':'neg'}">${rows.filter(r=>r.st==='R').length} vertical(s) in red</em>`)+kc('Avg DSO',ad.toFixed(0)+' days',`<em class="${ad<=45?'pos':'neg'}">policy 45 days</em>`);
+    const col={R:'#d13438',A:'#d9b300',G:'#13a10e'};
+    chart('c_bul',{grid:{left:14,right:56,top:6,bottom:4,containLabel:true},tooltip:Object.assign({trigger:'axis',valueFormatter:fL},tip(k)),xAxis:merge(ax(k),Object.assign({type:'value'},yL)),
+      yAxis:merge(ax(k),{type:'category',inverse:true,data:rows.map(r=>r.n),axisLabel:{color:k.t,width:narrow()?96:140,overflow:'truncate'}}),
+      series:[{name:'Projected',type:'bar',barWidth:'56%',data:rows.map(r=>({value:Math.round(r.p),itemStyle:{color:col[r.st],opacity:.35}})),label:{show:true,position:'right',color:k.t,fontSize:11,fontWeight:600,formatter:p=>pct(rows[p.dataIndex].r)}},
+        {name:'Actual to date',type:'bar',barWidth:'56%',barGap:'-100%',data:rows.map(r=>({value:Math.round(r.a),itemStyle:{color:col[r.st]}}))},
+        {name:'Target',type:'scatter',symbol:'diamond',symbolSize:16,data:rows.map(r=>Math.round(r.t)),itemStyle:{color:k.t},z:5}]});
+    const tt=TM.map((_,m)=>V.reduce((s,_,v)=>s+sum(v,m,'t'),0)),ta=TM.map((_,m)=>V.reduce((s,_,v)=>s+sum(v,m,'a'),0));
+    chart('c_trend',{grid:{left:8,right:10,top:30,bottom:4,containLabel:true},legend:{top:0,textStyle:{color:k.m}},tooltip:Object.assign({trigger:'axis',valueFormatter:fL},tip(k)),
+      xAxis:merge(ax(k),{type:'category',data:TM.map((m,i)=>i===5?m+'*':m),axisLabel:{interval:0}}),yAxis:merge(ax(k),Object.assign({type:'value',scale:true},yL)),
+      series:[{name:'Target',type:'line',data:tt.map(Math.round),symbol:'none',lineStyle:{type:'dashed',width:2,color:k.m},itemStyle:{color:k.m}},{name:'Actual',type:'line',data:ta.map(Math.round),smooth:true,symbolSize:8,lineStyle:{width:3,color:'#118dff'},itemStyle:{color:'#118dff'},areaStyle:{color:'#118dff22'}}]});
+    chart('c_dso',{grid:{left:14,right:30,top:6,bottom:4,containLabel:true},tooltip:Object.assign({trigger:'axis',valueFormatter:v=>v+' days'},tip(k)),xAxis:merge(ax(k),{type:'value'}),
+      yAxis:merge(ax(k),{type:'category',inverse:true,data:rows.map(r=>r.n),axisLabel:{color:k.t,width:narrow()?96:140,overflow:'truncate'}}),
+      series:[{type:'bar',data:rows.map(r=>({value:r.dso,itemStyle:{color:r.dso>45?'#d13438':'#118dff',borderRadius:[0,3,3,0]}})),label:{show:true,position:'right',color:k.m,fontSize:11},markLine:{symbol:'none',label:{show:false},lineStyle:{color:'#e044a7',width:2},data:[{xAxis:45}]}}]});
+    chart('c_csat',{grid:{left:14,right:30,top:6,bottom:4,containLabel:true},tooltip:Object.assign({trigger:'axis',valueFormatter:v=>v+' / 5'},tip(k)),xAxis:merge(ax(k),{type:'value',min:0,max:5}),
+      yAxis:merge(ax(k),{type:'category',inverse:true,data:rows.map(r=>r.n),axisLabel:{color:k.t,width:narrow()?96:140,overflow:'truncate'}}),
+      series:[{type:'bar',data:rows.map(r=>({value:r.csat,itemStyle:{color:r.csat>=4.2?'#13a10e':r.csat>=3.8?'#d9b300':'#d13438',borderRadius:[0,3,3,0]}})),label:{show:true,position:'right',color:k.m,fontSize:11}}]});
+  }
+
+  /* ---------- page 4: data view ---------- */
+  let DV=[],dvp=0;const PS=15;
+  function page4(){
+    DV=[];const d0=F.m<0?0:MS[F.m],d1=F.m<0?ND:ME[F.m];let g=0;
+    for(let d=d0;d<d1;d++)for(let p=0;p<NP;p++)for(let c=0;c<NC;c++)for(let s=0;s<NS;s++){const u=U[ix(d,p,c,s)];if(u&&ok(p,c,s)){DV.push([d,p,c,s,u]);g+=u*SK[s][2]}}
+    $('dvs').textContent=fN(DV.length)+' rows match the filters · GMV '+fL(g)+' · one row = one day, platform, city and product';
+    dvp=Math.min(dvp,Math.max(0,Math.ceil(DV.length/PS)-1));drawDV()}
+  function drawDV(){const sl=DV.slice(dvp*PS,dvp*PS+PS);
+    $('dvb').innerHTML=sl.length?sl.map(([d,p,c,s,u])=>`<tr><td>${dISO(d)}</td><td>${P[p]}</td><td>${C[c]}</td><td>${esc(SK[s][0])}</td><td>${SK[s][1]}</td><td class="n">${u}</td><td class="n">₹${SK[s][2]}</td><td class="n">₹${fN(u*SK[s][2])}</td></tr>`).join(''):'<tr><td colspan="8">No rows match these filters.</td></tr>';
+    const pages=Math.max(1,Math.ceil(DV.length/PS));$('dvp').textContent='Page '+(dvp+1)+' of '+fN(pages);$('dvprev').disabled=dvp===0;$('dvnext').disabled=dvp>=pages-1}
+  $('dvprev').addEventListener('click',()=>{dvp--;drawDV()});$('dvnext').addEventListener('click',()=>{dvp++;drawDV()});
+
+  /* ---------- page switching ---------- */
+  let PG=0;
+  const tabs=[...$('rtabs').children];
+  tabs.forEach(t=>t.addEventListener('click',()=>{PG=+t.dataset.p;tabs.forEach(b=>b.setAttribute('aria-selected',b===t));for(let i=0;i<5;i++)$('pg'+i).hidden=i!==PG;
+    $('rslc').classList.toggle('off',PG===2||PG===3);render();requestAnimationFrame(()=>Object.values(CH).forEach(c=>c.resize()))}));
+  function render(){
+    if(!hasE&&PG<4){$('pg'+PG).querySelectorAll('.c').forEach(el=>{if(!el.textContent)el.innerHTML='<div class="r-err">Charts could not load. Try refreshing the page.</div>'})}
+    if(PG===0||PG===1){const a=agg(F.m),pv=F.m>0?agg(F.m-1):null;PG===0?page0(a,pv):page1(a)}
+    else if(PG===2)page2();else if(PG===3)page3();else page4();
+  }
+  function upd(){sync();dvp=0;render()}
+  const roR=new ResizeObserver(()=>Object.values(CH).forEach(c=>c.resize()));roR.observe($('pbi'));
+  const reTheme=()=>{Object.keys(CH).forEach(id=>{CH[id].dispose();delete CH[id]});render()};
+  new MutationObserver(reTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',reTheme)}catch(e){}
+  sync();render();
+
+  /* ================= copy buttons ================= */
+  document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const o=b.textContent;
+    try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent='Copied'}catch(_){b.textContent='Copy blocked'}
+    setTimeout(()=>b.textContent=o,1600)});
+
+  /* ================= SQL project ================= */
+  const KW=/\b(WITH|AS|SELECT|FROM|JOIN|LEFT|ON|USING|WHERE|AND|IN|GROUP BY|ORDER BY|PARTITION BY|OVER|CASE|WHEN|THEN|ELSE|END|DESC|CROSS|DAY)\b/g;
+  const FN=/\b(SUM|ROUND|LAG|ROW_NUMBER|DATE_FORMAT|COALESCE|CURDATE)\b/g;
+  const hlS=s=>esc(s).replace(/('[^']*')/g,'\u0001$1\u0002').replace(/--[^\n]*/g,m=>`<span class="cm">${m}</span>`).split(/(\u0001[^\u0002]*\u0002)/).map(p=>p[0]==='\u0001'?`<span class="st">${p.slice(1,-1)}</span>`:p.replace(FN,'<span class="fn">$1</span>').replace(KW,'<span class="kw">$1</span>')).join('');
+  const gP=(m,p)=>{let g=0;for(let d=MS[m];d<ME[m];d++)g+=GDP[d][p];return g};
+  const Q=[
+   {b:'Monthly growth by platform',q:'Which app is growing fastest month on month?',
+    s:`-- Monthly GMV per platform, with month-on-month growth
+WITH monthly AS (
+  SELECT DATE_FORMAT(o.order_date, '%Y-%m') AS month,
+         o.platform,
+         SUM(o.units * p.price)            AS gmv
+  FROM orders o
+  JOIN products p ON p.sku_id = o.sku_id
+  WHERE o.order_date >= '2026-09-01'
+    AND o.order_date <  '2026-12-01'
+  GROUP BY month, o.platform
+)
+SELECT month,
+       platform,
+       gmv,
+       ROUND(100 * (gmv - LAG(gmv) OVER (PARTITION BY platform ORDER BY month))
+                 / LAG(gmv) OVER (PARTITION BY platform ORDER BY month), 1) AS mom_growth_pct
+FROM monthly
+ORDER BY platform, month;`,
+    h:['month','platform','gmv','mom_growth_pct'],n:[0,0,1,1],
+    r:()=>P.flatMap((p,pi)=>MN.map((_,mi)=>{const g=gP(mi,pi),pg=mi?gP(mi-1,pi):null;return['2026-'+String(9+mi).padStart(2,'0'),p,fL(g),pg?((g-pg)/pg*100).toFixed(1):'NULL']}))},
+   {b:'Top products per city',q:'What are the 2 best-selling products in each city in November?',
+    s:`-- Rank products inside each city by November GMV
+WITH city_sku AS (
+  SELECT o.city,
+         p.product_name,
+         SUM(o.units)           AS units,
+         SUM(o.units * p.price) AS gmv
+  FROM orders o
+  JOIN products p ON p.sku_id = o.sku_id
+  WHERE o.order_date >= '2026-11-01'
+    AND o.order_date <  '2026-12-01'
+  GROUP BY o.city, p.product_name
+),
+ranked AS (
+  SELECT *,
+         ROW_NUMBER() OVER (PARTITION BY city ORDER BY gmv DESC) AS rn
+  FROM city_sku
+)
+SELECT city, rn AS rank_in_city, product_name, units, gmv
+FROM ranked
+WHERE rn <= 2
+ORDER BY city, rn;`,
+    h:['city','rank_in_city','product_name','units','gmv'],n:[0,1,0,1,1],
+    r:()=>[...C].sort().flatMap(cn=>{const c=C.indexOf(cn);const t=SK.map((s,si)=>{let u=0;for(let d=61;d<ND;d++)for(let p=0;p<NP;p++)u+=U[ix(d,p,c,si)];return[s[0],u,u*s[2]]}).sort((a,b)=>b[2]-a[2]).slice(0,2);return t.map((x,i)=>[cn,i+1,x[0],fN(x[1]),fL(x[2])])})},
+   {b:'Stock-out risk',q:'Which products will run out before a 7-day supplier lead time?',
+    s:`-- Days of cover = stock on hand / daily run rate (last 30 days = November)
+WITH drr AS (
+  SELECT sku_id, SUM(units) / 30 AS drr
+  FROM orders
+  WHERE order_date >= '2026-11-01'
+    AND order_date <  '2026-12-01'
+  GROUP BY sku_id
+),
+po AS (
+  SELECT sku_id, SUM(qty) AS open_po
+  FROM purchase_orders
+  WHERE status = 'OPEN'
+  GROUP BY sku_id
+)
+SELECT p.product_name,
+       i.stock_on_hand,
+       ROUND(d.drr)                        AS drr,
+       ROUND(i.stock_on_hand / d.drr, 1)   AS days_of_cover,
+       COALESCE(po.open_po, 0)             AS open_po,
+       CASE WHEN i.stock_on_hand / d.drr < 7  THEN 'Stock-out risk'
+            WHEN i.stock_on_hand / d.drr < 12 THEN 'Reorder soon'
+            ELSE 'Healthy' END             AS status
+FROM inventory i
+JOIN products p  USING (sku_id)
+JOIN drr d       USING (sku_id)
+LEFT JOIN po     USING (sku_id)
+WHERE i.snapshot_date = '2026-11-30'
+ORDER BY days_of_cover;`,
+    h:['product_name','stock_on_hand','drr','days_of_cover','open_po','status'],n:[0,1,1,1,1,0],
+    r:()=>IV.map(r=>({...r,cv:r.soh/r.drr})).sort((a,b)=>a.cv-b.cv).map(r=>[r.n,fN(r.soh),r.drr,r.cv.toFixed(1),fN(r.po),r.cv<7?'Stock-out risk':r.cv<12?'Reorder soon':'Healthy'])},
+   {b:'MTD pace vs target',q:'Are we on pace to hit the November target?',
+    s:`-- Running month-to-date GMV compared with target and with time elapsed
+WITH daily AS (
+  SELECT o.order_date, SUM(o.units * p.price) AS gmv
+  FROM orders o
+  JOIN products p USING (sku_id)
+  WHERE o.order_date >= '2026-11-01'
+    AND o.order_date <  '2026-12-01'
+  GROUP BY o.order_date
+),
+run AS (
+  SELECT order_date, gmv,
+         SUM(gmv) OVER (ORDER BY order_date) AS mtd_gmv
+  FROM daily
+)
+SELECT r.order_date,
+       r.gmv,
+       r.mtd_gmv,
+       ROUND(100 * r.mtd_gmv / t.target_gmv, 1)   AS pct_of_target,
+       ROUND(100 * DAY(r.order_date) / 30, 1)     AS pct_of_month
+FROM run r
+CROSS JOIN (SELECT SUM(target_gmv) AS target_gmv
+            FROM monthly_targets
+            WHERE month = '2026-11') t
+WHERE DAY(r.order_date) IN (7, 14, 21, 28, 30)
+ORDER BY r.order_date;`,
+    h:['order_date','gmv','mtd_gmv','pct_of_target','pct_of_month'],n:[0,1,1,1,1],
+    r:()=>{const tg=TG[2].reduce((a,b)=>a+b,0);let run=0;const out=[];for(let d=61;d<ND;d++){const g=GDP[d].reduce((a,b)=>a+b,0);run+=g;const dd=d-60;if([7,14,21,28,30].includes(dd))out.push([dISO(d),fL(g),fL(run),(run/tg*100).toFixed(1),(dd/30*100).toFixed(1)])}return out}}
+  ];
+  $('qs').innerHTML=Q.map((q,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}">${q.b}</button>`).join('');
+  function showQ(i){const q=Q[i],rows=q.r();
+    [...$('qs').children].forEach((b,j)=>b.classList.toggle('on',j===i));
+    $('qx').textContent='Question: '+q.q;$('qsql').innerHTML=hlS(q.s);
+    $('qh').innerHTML='<tr>'+q.h.map((h,j)=>`<th class="${q.n[j]?'n':''}">${h}</th>`).join('')+'</tr>';
+    $('qb').innerHTML=rows.map(r=>'<tr>'+r.map((c,j)=>`<td class="${q.n[j]?'n':''}">${esc(String(c))}</td>`).join('')+'</tr>').join('');
+    $('qn').textContent=rows.length+' rows returned';}
+  $('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showQ(+b.dataset.i)});
+  showQ(0);
+
+  /* ================= Power BI project: model + DAX ================= */
+  const TB={
+    fact_sales:['One row per day, platform, city and product: '+fN(U.length)+' rows in this sample. Open the Data page of the report to browse it.',['order_date →','sku_id →','city_id →','platform_id →','units','price','gmv']],
+    fact_inventory:['Daily stock snapshot per SKU, used for DRR and days of cover.',['snapshot_date →','sku_id →','stock_on_hand','open_po_qty']],
+    fact_targets:['Monthly GMV target per platform, linked at month level.',['month_start →','platform_id →','target_gmv']],
+    fact_ads:['Daily ad spend per platform, used for ROAS.',['date →','platform_id →','ad_spend']],
+    dim_date:['Marked as the date table, so time-intelligence DAX works.',['date','month','month_start','week','is_weekend']],
+    dim_product:['One row per SKU: '+NS+' products in '+CAT.length+' categories.',['sku_id','product_name','category','price','brand']],
+    dim_city:['Cities grouped into regions for drill-down.',['city_id','city','region']],
+    dim_platform:['The three quick-commerce apps.',['platform_id','platform']]};
+  const tbs=[...document.querySelectorAll('.tb')];
+  function showT(k){tbs.forEach(b=>b.classList.toggle('on',b.dataset.tb===k));const[t,c]=TB[k];
+    $('tcols').innerHTML=`<h4>${k}</h4><p>${esc(t)}</p><div class="cl">${c.map(x=>`<span class="${x.includes('→')||x.endsWith('_id')?'k':''}">${esc(x)}</span>`).join('')}</div><p style="margin:10px 0 0;font-size:13px">→ marks a key that links to a dimension table.</p>`}
+  tbs.forEach(b=>b.addEventListener('click',()=>showT(b.dataset.tb)));showT('fact_sales');
+  const DX=[
+   {b:'Total GMV',q:'Base measure every visual reuses.',s:`Total GMV =
+SUMX ( fact_sales, fact_sales[units] * fact_sales[price] )`},
+   {b:'GMV MoM %',q:'Month-on-month change, blank for the first month.',s:`GMV MoM % =
+VAR CurrentGMV = [Total GMV]
+VAR PrevGMV =
+    CALCULATE ( [Total GMV], DATEADD ( dim_date[date], -1, MONTH ) )
+RETURN
+    DIVIDE ( CurrentGMV - PrevGMV, PrevGMV )`},
+   {b:'Target achieved %',q:'Month-to-date GMV against the monthly target.',s:`Target Achieved % =
+VAR MTD_GMV =
+    TOTALMTD ( [Total GMV], dim_date[date] )
+VAR Target =
+    SUM ( fact_targets[target_gmv] )
+RETURN
+    DIVIDE ( MTD_GMV, Target )`},
+   {b:'7-day average',q:'Smooths the daily GMV column chart on the Overview page.',s:`GMV 7D Avg =
+AVERAGEX (
+    DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -7, DAY ),
+    [Total GMV]
+)`},
+   {b:'ROAS',q:'Return on ad spend, used on the Platform and city page.',s:`ROAS =
+DIVIDE ( [Total GMV], SUM ( fact_ads[ad_spend] ) )`},
+   {b:'Days of cover',q:'Stock on hand divided by the last 30 days\' daily run rate.',s:`Days of Cover =
+VAR LastDay = MAX ( dim_date[date] )
+VAR Stock =
+    CALCULATE ( SUM ( fact_inventory[stock_on_hand] ), dim_date[date] = LastDay )
+VAR DRR =
+    CALCULATE (
+        SUM ( fact_sales[units] ),
+        DATESINPERIOD ( dim_date[date], LastDay, -30, DAY )
+    ) / 30
+RETURN
+    DIVIDE ( Stock, DRR )`},
+   {b:'RAG status',q:'Turns achievement into Red, Amber or Green for exception-first views.',s:`RAG Status =
+VAR Ach = [Target Achieved %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Ach ), BLANK (),
+        Ach >= 1,   "Green",
+        Ach >= 0.9, "Amber",
+        "Red"
+    )`}];
+  const DK=/\b(VAR|RETURN|SUMX|AVERAGEX|CALCULATE|DATEADD|DIVIDE|TOTALMTD|SUM|MAX|DATESINPERIOD|SWITCH|TRUE|ISBLANK|BLANK|MONTH|DAY)\b/g;
+  const hlD=s=>esc(s).replace(/(&quot;[^&]*&quot;)/g,'\u0001$1\u0002').split(/(\u0001[^\u0002]*\u0002)/).map(p=>p[0]==='\u0001'?`<span class="st">${p.slice(1,-1)}</span>`:p.replace(DK,'<span class="kw">$1</span>')).join('');
+  $('ds').innerHTML=DX.map((d,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}">${d.b}</button>`).join('');
+  function showD(i){[...$('ds').children].forEach((b,j)=>b.classList.toggle('on',j===i));$('dx').textContent=DX[i].q;$('dsql').innerHTML=hlD(DX[i].s)}
+  $('ds').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showD(+b.dataset.i)});
+  showD(0);
+}
+
+</script>
+</body>
+</html>
