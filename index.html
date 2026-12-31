@@ -794,7 +794,7 @@ html.pv-open,html.pv-open body{overflow:hidden}
   <div class="nv-p">
     <div class="nv-bar"><b class="nv-t">Notes</b><span class="nv-k"></span>
       <div class="nv-c"><button type="button" class="nv-prev" aria-label="Previous page">‹</button><button type="button" class="nv-next" aria-label="Next page">›</button><button type="button" class="nv-zo" aria-label="Zoom out">−</button><button type="button" class="nv-zi" aria-label="Zoom in">+</button><a class="nv-dl" href="#" download>⬇ Download</a><a class="nv-gh" href="#" target="_blank" rel="noopener">GitHub</a><button type="button" class="nv-x" aria-label="Close preview">✕</button></div></div>
-    <div class="nv-body"><div class="nv-msg">Loading notes…</div><canvas class="nv-cv"></canvas></div>
+    <div class="nv-body"><div class="nv-msg">Loading notes…</div><div class="nv-pg"><canvas class="nv-cv"></canvas><div class="nv-ln"></div></div></div>
   </div>
 </div>
 <div class="pv" id="pv-olist" role="dialog" aria-modal="true" aria-label="Olist e-commerce SQL case study" hidden>
@@ -2501,7 +2501,8 @@ go(0)})();
 .nv-c .nv-dl{background:var(--pk);border-color:var(--pk);color:#070a24}
 .nv-c button:hover,.nv-c a:hover{border-color:var(--pk)}
 .nv-body{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:16px;background:#1e293b}
-.nv-cv{background:#fff;box-shadow:0 10px 30px #0008;max-width:none}
+.nv-cv{background:#fff;box-shadow:0 10px 30px #0008;max-width:none;display:block}
+.nv-pg{position:relative;flex:none}.nv-ln{position:absolute;inset:0}.nv-ln a{position:absolute;display:block;border-radius:2px}.nv-ln a:hover{background:#ffc21a33;outline:1px solid #ffc21a}
 .nv-msg{position:absolute;color:#cbd5e1;font-size:15px;padding:40px}
 html.nv-open,html.nv-open body{overflow:hidden}
 @media(max-width:640px){.nv-c{margin-left:0}.nv-zo,.nv-zi{display:none}}
@@ -2526,13 +2527,15 @@ document.querySelectorAll('[data-dl]').forEach(a=>a.addEventListener('click',e=>
 const nv=document.getElementById('nv'),cv=nv.querySelector('.nv-cv'),msg=nv.querySelector('.nv-msg');let pdf=null,pg=1,zoom=1,cur='',lib=null,busy=false,last=null;
 function loadLib(){if(lib)return lib;lib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
 s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(window.pdfjsLib)};s.onerror=no;document.head.appendChild(s)});return lib}
+const ln=nv.querySelector('.nv-ln');async function links(p,sc){ln.innerHTML='';try{const vp=p.getViewport({scale:sc});const an=await p.getAnnotations();for(const a of an){if(a.subtype!=='Link')continue;const r=vp.convertToViewportRectangle(a.rect);const el=document.createElement('a');el.style.cssText='left:'+Math.min(r[0],r[2])+'px;top:'+Math.min(r[1],r[3])+'px;width:'+Math.abs(r[2]-r[0])+'px;height:'+Math.abs(r[3]-r[1])+'px';
+if(a.url&&/^https?:/i.test(a.url)){el.href=a.url;el.target='_blank';el.rel='noopener';el.title=a.url}else if(a.dest){el.href='#';el.title='Go to this page';el.onclick=async e=>{e.preventDefault();try{const d=typeof a.dest==='string'?await pdf.getDestination(a.dest):a.dest;pg=await pdf.getPageIndex(d[0])+1;draw()}catch(_){}}}else continue;ln.appendChild(el)}}catch(e){}}
 async function draw(){if(!pdf||busy)return;busy=true;const p=await pdf.getPage(pg);const box=nv.querySelector('.nv-body');const w=Math.min(box.clientWidth-32,900)*zoom;
 const vp0=p.getViewport({scale:1});const sc=w/vp0.width;const dpr=Math.min(devicePixelRatio||1,2);const vp=p.getViewport({scale:sc*dpr});
 cv.width=vp.width;cv.height=vp.height;cv.style.width=(vp.width/dpr)+'px';cv.style.height=(vp.height/dpr)+'px';
-await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;nv.querySelector('.nv-k').textContent='page '+pg+' / '+pdf.numPages;box.scrollTop=0;busy=false}
+await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;await links(p,sc);nv.querySelector('.nv-k').textContent='page '+pg+' / '+pdf.numPages;box.scrollTop=0;busy=false}
 async function open(f,t,n,btn){last=btn;nv.hidden=false;document.documentElement.classList.add('nv-open');nv.querySelector('.nv-t').textContent=t+' notes';
 nv.querySelector('.nv-k').textContent=n+' pages';nv.querySelector('.nv-gh').href=GH(f);const d=nv.querySelector('.nv-dl');d.onclick=e=>{e.preventDefault();dl(f,d)};
-nv.querySelector('.nv-x').focus();if(cur===f&&pdf){draw();return}cur=f;pdf=null;pg=1;zoom=1;cv.style.display='none';msg.style.display='';msg.textContent='Loading '+t+' notes ('+n+' pages)…';
+nv.querySelector('.nv-x').focus();if(cur===f&&pdf){draw();return}cur=f;pdf=null;pg=1;zoom=1;ln.innerHTML='';cv.style.display='none';msg.style.display='';msg.textContent='Loading '+t+' notes ('+n+' pages)…';
 try{const L=await loadLib();pdf=await L.getDocument(RAW(f)).promise;msg.style.display='none';cv.style.display='';draw()}
 catch(e){msg.innerHTML='Preview could not load here. <a style="color:#ffc21a" href="'+GH(f)+'" target="_blank" rel="noopener">Open it on GitHub</a> or use Download.'}}
 function close(){nv.hidden=true;document.documentElement.classList.remove('nv-open');last&&last.focus()}
